@@ -453,6 +453,54 @@
 }
 
 .portfolio-page {
+  & .portfolio-site-catalog {
+    & .portfolio-block {
+      padding-top: 20px;
+      border-top: none;
+
+      @media (max-width: 999.98px) {
+        padding-top: 0;
+        z-index: 1;
+      }
+    }
+
+    & .nice-wrapper--portfolio {
+      & .nice-select {
+        height: 40px;
+        line-height: 40px;
+
+        & .list {
+          margin-top: -40px;
+          padding-top: 48px;
+        }
+      }
+    }
+
+    & .portfolio-slider-controls {
+      @media (max-width: 999.98px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      & .portfolio-slider-counter {
+        @media (max-width: 999.98px) {
+          margin: 0;
+        }
+      }
+
+      & .portfolio-slider-prev,
+      & .portfolio-slider-next {
+        @media (max-width: 999.98px) {
+          display: inline-flex !important;
+          position: static;
+        }
+      }
+    }
+  }
+
   & .clients-cases {
     padding-top: 20px;
 
