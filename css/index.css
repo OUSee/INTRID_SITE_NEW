@@ -14007,6 +14007,15 @@ main {
     max-width: 100%;
   }
 }
+.tenders-keys--list > a.card--keys {
+  color: var(--color-white);
+  font-size: inherit;
+  transition: box-shadow 0.25s ease-in-out;
+}
+.tenders-keys--list > a.card--keys:hover, .tenders-keys--list > a.card--keys:focus-visible {
+  border-color: var(--blue-main);
+  box-shadow: inset 0 0 20px var(--blue-clouds);
+}
 .tenders-keys--list.slim {
   width: 100%;
   margin: 0;
@@ -14814,23 +14823,32 @@ main {
   transform: translate(-50%, -50%);
   transition: 0.25s ease-in-out;
 }
-.portfolio-partners-list > li:hover::before {
-  opacity: 1;
-  visibility: visible;
+@media (max-width: 599.98px) {
+  .portfolio-partners-list > li::before {
+    opacity: 1;
+    visibility: visible;
+    box-shadow: 0px 0px 70px 60px var(--blue-clouds), inset 0px 0px 70px 2px var(--blue-clouds);
+  }
 }
-.portfolio-partners-list > li:hover img, .portfolio-partners-list > li:hover svg {
-  filter: none;
-}
-.portfolio-partners-list > li:hover img:is(.img-to-white)::before, .portfolio-partners-list > li:hover svg:is(.img-to-white)::before {
-  box-shadow: 0px 0px 70px 60px var(--white), inset 0px 0px 70px 2px var(--white);
-}
-.portfolio-partners-list > li:hover img:is(svg), .portfolio-partners-list > li:hover svg:is(svg) {
-  transition: 0.25s ease-in-out;
-}
-.portfolio-partners-list > li:hover img:is(svg) .to-white, .portfolio-partners-list > li:hover svg:is(svg) .to-white {
-  filter: brightness(2);
-  transition: 0.25s ease-in-out;
-  fill: #ffffff;
+@media (min-width: 600px) {
+  .portfolio-partners-list > li:hover::before {
+    opacity: 1;
+    visibility: visible;
+  }
+  .portfolio-partners-list > li:hover img, .portfolio-partners-list > li:hover svg {
+    filter: none;
+  }
+  .portfolio-partners-list > li:hover img:is(.img-to-white)::before, .portfolio-partners-list > li:hover svg:is(.img-to-white)::before {
+    box-shadow: 0px 0px 70px 60px var(--white), inset 0px 0px 70px 2px var(--white);
+  }
+  .portfolio-partners-list > li:hover img:is(svg), .portfolio-partners-list > li:hover svg:is(svg) {
+    transition: 0.25s ease-in-out;
+  }
+  .portfolio-partners-list > li:hover img:is(svg) .to-white, .portfolio-partners-list > li:hover svg:is(svg) .to-white {
+    filter: brightness(2);
+    transition: 0.25s ease-in-out;
+    fill: #ffffff;
+  }
 }
 .portfolio-partners-list a {
   display: flex;
@@ -14847,6 +14865,11 @@ main {
   object-fit: contain;
   filter: grayscale(1) invert(1);
   transition: filter 0.25s ease-in-out;
+}
+@media (max-width: 599.98px) {
+  .portfolio-partners-list img, .portfolio-partners-list svg {
+    filter: none;
+  }
 }
 
 @keyframes portfolio-partners-scroll {
@@ -18671,14 +18694,4 @@ table th {
   .seo-calculator__result-empty {
     min-height: 200px;
   }
-}
-.tenders-keys--list > a.card--keys {
-  color: var(--color-white);
-  font-size: inherit;
-  transition: box-shadow 0.25s ease-in-out;
-}
-.tenders-keys--list > a.card--keys:hover,
-.tenders-keys--list > a.card--keys:focus-visible {
-  border-color: var(--blue-main);
-  box-shadow: inset 0 0 20px var(--blue-clouds);
 }

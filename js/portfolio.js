@@ -84,7 +84,16 @@ $(function () {
 		});
 	});
 
+	var portfolioReloadSucceeded = false;
+	$(document).on("pjax:success", "#porfolio-body-content", function () {
+		portfolioReloadSucceeded = true;
+	});
+
 	$(document).on("pjax:end", "#porfolio-body-content", function () {
+		if (portfolioReloadSucceeded) {
+			window.updatePortfolioCounter?.();
+			portfolioReloadSucceeded = false;
+		}
 		window.scrollTo({ top: 0, behavior: "smooth" });
 		console.log("pjax end");
 

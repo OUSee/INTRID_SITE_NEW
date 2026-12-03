@@ -3648,6 +3648,58 @@ function sliderInitialize(targetSliderId = null) {
 }
 
 // increment numbers
+const counterAnimations = new WeakMap();
+const animatedCounters = new WeakSet();
+
+const animateCounter = (counter, duration = 1200) => {
+  const rawValue = counter.getAttribute("data-counter-value");
+  const targetValue = Number(rawValue?.replace(/\s+/g, ""));
+  if (!rawValue || !Number.isFinite(targetValue) || targetValue < 0) return;
+
+  const previous = counterAnimations.get(counter);
+  if (previous) {
+    clearTimeout(previous.timeout);
+    cancelAnimationFrame(previous.frame);
+  }
+
+  animatedCounters.add(counter);
+  const animation = { frame: null, timeout: null };
+  counterAnimations.set(counter, animation);
+  const startTime = performance.now();
+  const blankValue = rawValue.length;
+  counter.textContent = "0".repeat(blankValue);
+
+  const updateCounter = (currentTime) => {
+    const progress = Math.min((currentTime - startTime) / duration, 1);
+    counter.textContent = Math.floor(progress * targetValue)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+      .padStart(blankValue, "0");
+
+    if (progress < 1) {
+      animation.frame = requestAnimationFrame(updateCounter);
+    } else {
+      counterAnimations.delete(counter);
+    }
+  };
+
+  animation.frame = requestAnimationFrame(updateCounter);
+};
+
+window.updatePortfolioCounter = () => {
+  const counter = document.querySelector(
+    ".portfolio-site-catalog .portfolio-heading-count [data-counter-value]",
+  );
+  const cards = document.querySelector(
+    "#porfolio-body-content .portfolio-block__cards[data-total-count]",
+  );
+  const total = cards?.getAttribute("data-total-count")?.trim();
+
+  if (!counter || !total || !/^\d+$/.test(total)) return;
+  counter.setAttribute("data-counter-value", total);
+  animateCounter(counter);
+};
+
 const incrementNumbersInit = () => {
   const counters = document.querySelectorAll("[data-counter-value]");
 
@@ -3658,46 +3710,6 @@ const incrementNumbersInit = () => {
       counters.forEach((counter) => {
         if (!counter) return;
 
-        let hasAnimated = false;
-
-        const animateCounter = (counter, duration = 4000) => {
-          // Убираем пробелы и преобразуем в число
-          const targetValue = parseInt(
-            counter.getAttribute("data-counter-value").replace(/\s+/g, ""),
-            10,
-          );
-          const blankValue = counter.getAttribute("data-counter-value").length;
-          let currentValue = 0;
-          const startTime = performance.now();
-
-          // Устанавливаем начальное значение в виде нулей
-          counter.textContent = "0".repeat(blankValue);
-
-          const updateCounter = (currentTime) => {
-            const elapsedTime = currentTime - startTime;
-            const progress = Math.min(elapsedTime / duration, 1);
-
-            currentValue = Math.floor(progress * targetValue);
-            // Форматируем текущее значение с пробелами
-            counter.textContent = currentValue
-              .toString()
-              .replace(/\B(?=(\d{3})+(?!\d))/g, " ") // Добавляем пробелы
-              .padStart(blankValue, "0"); // Добавляем нули слева
-
-            if (progress < 1) {
-              requestAnimationFrame(updateCounter);
-            } else {
-              // Форматируем конечное значение с пробелами
-              counter.textContent = targetValue
-                .toString()
-                .replace(/\B(?=(\d{3})+(?!\d))/g, " ") // Добавляем пробелы
-                .padStart(blankValue, "0"); // Устанавливаем конечное значение с нулями
-            }
-          };
-
-          requestAnimationFrame(updateCounter);
-        };
-
         const observerOptions = {
           root: null,
           rootMargin: "0px",
@@ -3707,13 +3719,15 @@ const incrementNumbersInit = () => {
         const observerCallback = (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              if (!hasAnimated) {
-                setTimeout(() => {
-                  animateCounter(entry.target, 1200);
+              if (!animatedCounters.has(entry.target)) {
+                animatedCounters.add(entry.target);
+                const animation = { frame: null, timeout: null };
+                animation.timeout = setTimeout(() => {
+                  animateCounter(entry.target);
                 }, 250);
-                hasAnimated = true;
-                observer.unobserve(entry.target);
+                counterAnimations.set(entry.target, animation);
               }
+              observer.unobserve(entry.target);
             }
           });
         };
