@@ -14737,10 +14737,15 @@ main {
   width: max-content;
   animation: portfolio-partners-scroll 35s linear infinite;
 }
-@media (max-width: 719.98px) {
+@media (max-width: 720px) {
+  .portfolio-partners-track {
+    width: 800%;
+    animation: portfolio-partners-mobile 32s ease-in-out infinite;
+  }
+}
+@media (max-width: 599.98px) {
   .portfolio-partners-track {
     width: 1600%;
-    animation: portfolio-partners-mobile 32s ease-in-out infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -14753,12 +14758,17 @@ main {
   flex: 0 0 auto;
   list-style: none;
 }
-@media (max-width: 719.98px) {
+@media (max-width: 720px) {
   .portfolio-partners-list {
     width: 50%;
   }
 }
-@media (max-width: 719.98px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .portfolio-partners-list {
+    width: 400%;
+  }
+}
+@media (max-width: 599.98px) and (prefers-reduced-motion: reduce) {
   .portfolio-partners-list {
     width: 800%;
   }
@@ -14779,7 +14789,7 @@ main {
   padding: 8px 24px;
   border-right: 1px solid var(--blue-bg);
 }
-@media (max-width: 719.98px) {
+@media (max-width: 720px) {
   .portfolio-partners-list > li {
     width: 12.5%;
     height: 100px;
