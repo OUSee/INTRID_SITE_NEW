@@ -86,6 +86,14 @@
 
     & .pagination {
       margin: 0;
+
+      & .pagination--prev-btn,
+      & .pagination--next-btn {
+        @media (max-width: 719.98px) {
+          position: static !important;
+          transform: none !important;
+        }
+      }
     }
 
     & > .container {
@@ -548,6 +556,18 @@
   }
 
   & .portfolio-heading {
+    & h2 {
+      white-space: nowrap;
+    }
+
+    &-short {
+      display: none;
+
+      @media (max-width: 719.98px) {
+        display: inline;
+      }
+    }
+
     @media (max-width: 719.98px) {
       gap: 12px;
     }

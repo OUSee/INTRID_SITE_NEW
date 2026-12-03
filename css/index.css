@@ -14178,6 +14178,12 @@ main {
 .portfolio-keys .pagination {
   margin: 0;
 }
+@media (max-width: 719.98px) {
+  .portfolio-keys .pagination .pagination--prev-btn, .portfolio-keys .pagination .pagination--next-btn {
+    position: static !important;
+    transform: none !important;
+  }
+}
 .portfolio-keys > .container > .button-link {
   margin: 32px 0 0 auto;
 }
@@ -14566,6 +14572,17 @@ main {
 @media (min-width: 1000px) {
   .portfolio-page .portfolio-cases-content .cases-buttons {
     max-width: 350px;
+  }
+}
+.portfolio-page .portfolio-heading h2 {
+  white-space: nowrap;
+}
+.portfolio-page .portfolio-heading-short {
+  display: none;
+}
+@media (max-width: 719.98px) {
+  .portfolio-page .portfolio-heading-short {
+    display: inline;
   }
 }
 @media (max-width: 719.98px) {
