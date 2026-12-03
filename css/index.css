@@ -14696,10 +14696,19 @@ main {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
+  scrollbar-width: none;
   mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
 }
-.portfolio-partners-marquee:hover .portfolio-partners-track {
+.portfolio-partners-marquee::-webkit-scrollbar {
+  display: none;
+}
+.portfolio-partners-marquee:focus-within .portfolio-partners-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .portfolio-partners-marquee:hover .portfolio-partners-track {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-partners-marquee {
@@ -14711,6 +14720,12 @@ main {
   width: max-content;
   animation: portfolio-partners-scroll 35s linear infinite;
 }
+@media (max-width: 719.98px) {
+  .portfolio-partners-track {
+    width: 1600%;
+    animation: portfolio-partners-mobile 32s ease-in-out infinite;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .portfolio-partners-track {
     animation: none;
@@ -14720,11 +14735,16 @@ main {
 .portfolio-partners-list {
   flex: 0 0 auto;
   list-style: none;
-  scrollbar-width: none;
 }
-.portfolio-partners-list::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+@media (max-width: 719.98px) {
+  .portfolio-partners-list {
+    width: 50%;
+  }
+}
+@media (max-width: 719.98px) and (prefers-reduced-motion: reduce) {
+  .portfolio-partners-list {
+    width: 800%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-partners-list[aria-hidden=true] {
@@ -14743,8 +14763,8 @@ main {
 }
 @media (max-width: 719.98px) {
   .portfolio-partners-list > li {
-    width: 160px;
-    height: 60px;
+    width: 12.5%;
+    height: 100px;
     padding: 8px 16px;
   }
 }
@@ -14784,6 +14804,13 @@ main {
   transition: 0.25s ease-in-out;
   fill: #ffffff;
 }
+.portfolio-partners-list a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
 .portfolio-partners-list img, .portfolio-partners-list svg {
   display: block;
   max-width: 100%;
@@ -14796,6 +14823,35 @@ main {
 
 @keyframes portfolio-partners-scroll {
   to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes portfolio-partners-mobile {
+  0%, 10% {
+    transform: translateX(0);
+  }
+  12.5%, 22.5% {
+    transform: translateX(-6.25%);
+  }
+  25%, 35% {
+    transform: translateX(-12.5%);
+  }
+  37.5%, 47.5% {
+    transform: translateX(-18.75%);
+  }
+  50%, 60% {
+    transform: translateX(-25%);
+  }
+  62.5%, 72.5% {
+    transform: translateX(-31.25%);
+  }
+  75%, 85% {
+    transform: translateX(-37.5%);
+  }
+  87.5%, 97.5% {
+    transform: translateX(-43.75%);
+  }
+  100% {
     transform: translateX(-50%);
   }
 }
