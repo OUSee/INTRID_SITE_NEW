@@ -5235,6 +5235,16 @@ button:hover,
       transform: scale(100%);
       will-change: transform;
       transition: 0.4s ease-in-out;
+
+      &-picture {
+        display: contents;
+
+        & .portfolio-site {
+          @media (max-width: 599.98px) {
+            aspect-ratio: 3 / 4;
+          }
+        }
+      }
     }
 
     & .card-body {

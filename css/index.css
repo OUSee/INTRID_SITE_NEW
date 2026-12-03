@@ -8487,6 +8487,14 @@ button.is-feedback-error,
   will-change: transform;
   transition: 0.4s ease-in-out;
 }
+.card--portfolio .portfolio-site-picture {
+  display: contents;
+}
+@media (max-width: 599.98px) {
+  .card--portfolio .portfolio-site-picture .portfolio-site {
+    aspect-ratio: 3/4;
+  }
+}
 .card--portfolio .card-body {
   position: absolute;
   left: 0;
@@ -14421,6 +14429,11 @@ main {
   object-fit: cover;
   object-position: top center;
 }
+@media (max-width: 599.98px) {
+  .portfolio-block__cards--slider > * .portfolio-site-picture .portfolio-site {
+    aspect-ratio: 3/4;
+  }
+}
 .portfolio-block--buttons {
   display: flex;
   flex-direction: row;
@@ -14685,6 +14698,11 @@ main {
 .portfolio-partners-list {
   flex: 0 0 auto;
   list-style: none;
+  scrollbar-width: none;
+}
+.portfolio-partners-list::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-partners-list[aria-hidden=true] {

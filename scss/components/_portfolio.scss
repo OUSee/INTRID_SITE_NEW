@@ -399,6 +399,14 @@
             object-fit: cover;
             // object-fit: contain;
             object-position: top center;
+
+            &-picture {
+              & .portfolio-site {
+                @media (max-width: 599.98px) {
+                  aspect-ratio: 3 / 4;
+                }
+              }
+            }
           }
         }
       }
@@ -711,6 +719,12 @@
   &-list {
     flex: 0 0 auto;
     list-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
 
     &[aria-hidden="true"] {
       @media (prefers-reduced-motion: reduce) {
