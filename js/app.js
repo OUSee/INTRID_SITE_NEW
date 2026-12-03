@@ -1229,6 +1229,7 @@ function sitePreview() {
 
     button.dataset.sitePreviewInitialized = "true";
     button.addEventListener("click", (e) => {
+      e.preventDefault();
       const trigger = e.currentTarget;
       const renderPreview = () => {
         const popup = document.getElementById("site-preview");
@@ -1243,7 +1244,8 @@ function sitePreview() {
         const title = card?.querySelector(
           ".card-body b, b, .card-header div span",
         )?.innerText;
-        popup.querySelector(".iframe-tab-link").innerText = title || "";
+        popup.querySelector(".iframe-tab-link").innerText =
+          title || trigger.getAttribute("aria-label") || "";
         popup.querySelector(".iframe-url-input").innerText =
           trigger.dataset.sitePreview;
       };
