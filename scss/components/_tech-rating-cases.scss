@@ -94,6 +94,22 @@
   position: relative;
   z-index: 1;
 
+  & #cases-pagination {
+    & .pagination--prev-btn,
+    & .pagination--next-btn {
+      @media (max-width: 899.98px) {
+        position: static !important;
+        transform: none !important;
+      }
+    }
+  }
+
+  & .card--keys {
+    @media (max-width: 899.98px) {
+      border-radius: 0 0 24px 24px;
+    }
+  }
+
   & .card--keys:not(.case-card--no-hover) {
     color: var(--color-white);
     font-size: inherit;
