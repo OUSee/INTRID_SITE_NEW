@@ -2424,39 +2424,42 @@ const portfolioCardsSlider = () => {
     nextBtn.style.pointerEvents = isLastVisibleRow && !nextUrl ? "none" : "";
   };
 
-  // const updateKeyCard = () => {
-  //   const keyArea = block.querySelector(".card-key-area");
-
-  //   if (!keyArea) return;
-
-  //   const currentSlide = slides[currentIndex];
-
-  //   keyArea.style.display = currentSlide?.classList.contains("hasKeys")
-  //     ? ""
-  //     : "none";
-  // };
-
   const updateKeyCard = () => {
     const keyArea = block.querySelector(".card-key-area");
 
     if (!keyArea) return;
 
-    const keyAreaLink = keyArea.querySelector("a");
     const currentSlide = slides[currentIndex];
     const caseLink = currentSlide?.querySelector(".keysUrl a");
+    const href = caseLink?.getAttribute("href")?.trim();
+    let url;
+
+    try {
+      url = href && !href.startsWith("#") ? new URL(href, window.location.href) : null;
+    } catch {
+      url = null;
+    }
 
     if (
       !currentSlide?.classList.contains("hasKeys") ||
-      !caseLink ||
-      !keyAreaLink
+      !url ||
+      !["http:", "https:"].includes(url.protocol)
     ) {
       keyArea.style.display = "none";
-      keyAreaLink.removeAttribute("href");
-      keyAreaLink.textContent = "";
+      keyArea.replaceChildren();
       return;
     }
 
-    keyAreaLink.href = caseLink.href;
+    let keyAreaLink = keyArea.querySelector("a");
+    if (!keyAreaLink) {
+      keyAreaLink = document.createElement("a");
+      keyAreaLink.className = "d-block title_h5 mt-16";
+      keyAreaLink.target = "_blank";
+      keyAreaLink.rel = "noopener noreferrer";
+      keyArea.appendChild(keyAreaLink);
+    }
+
+    keyAreaLink.href = url.href;
     keyAreaLink.textContent = `Кейс: ${caseLink.textContent.trim()}`;
     keyAreaLink.title = caseLink.title || "";
     keyArea.style.display = "";
