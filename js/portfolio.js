@@ -1,7 +1,32 @@
 $(function () {
 	var $filters = $('input[name="portfolio-filter"]');
 	var params = new URLSearchParams(window.location.search);
-	var currentType = params.get("data");
+	var isSiteCatalog = !!document.querySelector(".portfolio-site-catalog");
+	var selectedSiteType = isSiteCatalog
+		? document.querySelector(
+			'.portfolio-site-catalog input[name="portfolio-filter"][checked]',
+		)?.dataset.type
+		: null;
+	var currentType =
+		(isSiteCatalog && params.get("type")) || params.get("data") || selectedSiteType;
+	var filterPath = isSiteCatalog
+		? document.querySelector(
+			'.portfolio-site-catalog input[name="portfolio-filter"][data-type="all"]',
+		)?.dataset.url || window.location.pathname
+		: window.location.pathname;
+
+	function setFilterParams(searchParams, selectedType) {
+		if (isSiteCatalog) {
+			searchParams.delete("data");
+			if (selectedType === "all") {
+				searchParams.delete("type");
+			} else {
+				searchParams.set("type", selectedType);
+			}
+		} else {
+			searchParams.set("data", "#" + selectedType);
+		}
+	}
 
 	// Определяем страницу и тип по умолчанию
 	var defaultType;
@@ -13,10 +38,10 @@ $(function () {
 		defaultType = "all";
 	}
 
-	// Если параметра data нет в URL — устанавливаем тип по умолчанию
+	// Если тип не задан, используем значение по умолчанию.
 	if (!currentType) {
 		currentType = "#" + defaultType;
-		params.set("data", currentType);
+		setFilterParams(params, defaultType);
 		var newUrl = window.location.pathname + "?" + params.toString();
 		window.history.replaceState({}, "", newUrl);
 	}
@@ -31,11 +56,11 @@ $(function () {
 
 	window.syncTabsToSelect?.();
 
-	// Проверяем, нужно ли выполнить начальный PJAX
-	// Выполняем только если есть параметр data, но нет page
-	if (params.has("data") && !params.has("page")) {
+	// При первом открытии загружаем выбранную категорию через PJAX.
+	if ((params.has("data") || isSiteCatalog) && !params.has("page")) {
+		setFilterParams(params, type);
 		params.set("page", 1);
-		var url = window.location.pathname + "?" + params.toString();
+		var url = filterPath + "?" + params.toString();
 
 		// Удаляем класс show перед начальной загрузкой
 		const container = document.querySelector(".portfolio");
@@ -67,13 +92,14 @@ $(function () {
 
 		if ($this.is(":checked")) {
 			$filters.not($this).prop("checked", false);
-			params.set("data", "#" + $this.data("type"));
+			setFilterParams(params, $this.data("type"));
 		} else {
 			params.delete("data");
+			if (isSiteCatalog) params.delete("type");
 		}
 
 		params.set("page", 1);
-		var url = window.location.pathname + "?" + params.toString();
+		var url = filterPath + "?" + params.toString();
 
 		$.pjax.reload({
 			container: "#porfolio-body-content",
@@ -114,7 +140,7 @@ $(function () {
 
 	// Если не было PJAX-загрузки, все равно показываем контент с анимацией
 	setTimeout(function () {
-		if (!params.has("data") || params.has("page")) {
+		if ((!params.has("data") && !params.has("type")) || params.has("page")) {
 			const container = document.querySelector(".portfolio");
 			const wrapper = container?.querySelector(".portfolio-block");
 			if (wrapper && !wrapper.classList.contains("show")) {
