@@ -86,14 +86,6 @@
 
     & .pagination {
       margin: 0;
-
-      & .pagination--prev-btn,
-      & .pagination--next-btn {
-        @media (max-width: 719.98px) {
-          position: static !important;
-          transform: none !important;
-        }
-      }
     }
 
     & > .container {
@@ -626,52 +618,6 @@
   & .card--portfolio:focus-within {
     & .card-body {
       transform: translateY(0);
-    }
-  }
-
-  & .portfolio-section-slider {
-    & .pagination {
-      position: static;
-
-      @media (max-width: 719.98px) {
-        position: relative;
-      }
-
-      & .pagination--prev-btn {
-        @media (min-width: 720px) {
-          left: 4px !important;
-        }
-
-        @media (min-width: 1500px) {
-          left: 16px !important;
-        }
-
-        @media (min-width: 1550px) {
-          left: -8px !important;
-        }
-      }
-
-      & .pagination--next-btn {
-        @media (min-width: 720px) {
-          right: 4px !important;
-        }
-
-        @media (min-width: 1500px) {
-          right: 16px !important;
-        }
-
-        @media (min-width: 1550px) {
-          right: -8px !important;
-        }
-      }
-
-      & .pagination--prev-btn,
-      & .pagination--next-btn {
-        @media (max-width: 719.98px) {
-          position: static !important;
-          transform: none !important;
-        }
-      }
     }
   }
 

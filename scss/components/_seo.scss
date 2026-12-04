@@ -355,9 +355,18 @@
   }
 
   @media (max-width: 899.98px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .portfolio-slider-counter {
+      margin: 0;
+    }
+
     .portfolio-slider-prev,
     .portfolio-slider-next {
-      position: absolute;
       display: flex;
       @include pagination-btn;
       @include pagination-panel-btn;
@@ -367,15 +376,6 @@
       }
     }
 
-    .portfolio-slider-prev {
-      left: 0;
-      transform: translateX(-50%);
-    }
-
-    .portfolio-slider-next {
-      right: 0;
-      transform: translateX(50%);
-    }
   }
 }
 

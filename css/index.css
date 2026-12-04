@@ -2903,9 +2903,6 @@ th {
   opacity: 0;
   pointer-events: none;
 }
-[data-slider] + .pagination > .pagination--next-btn, [data-slider] + .pagination > .pagination--prev-btn {
-  position: absolute;
-}
 
 [id] {
   scroll-margin-block-start: 70px;
@@ -4555,46 +4552,6 @@ form input[type=submit] {
 }
 .pagination--prev-btn svg, .pagination--next-btn svg {
   display: flex;
-}
-@media (min-width: 1480px) {
-  .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 16px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 12.5px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: -4px !important;
-  }
-}
-@media (min-width: 1600px) {
-  .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: -20px !important;
-  }
-}
-@media (min-width: 1480px) {
-  .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 16px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 12.5px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: -4px !important;
-  }
-}
-@media (min-width: 1600px) {
-  .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: -20px !important;
-  }
 }
 .pagination--prev-btn i.left {
   transform: rotate(180deg) translateY(0);
@@ -13150,12 +13107,6 @@ main {
   z-index: 1;
 }
 @media (max-width: 899.98px) {
-  .clients-cases #cases-pagination .pagination--prev-btn, .clients-cases #cases-pagination .pagination--next-btn {
-    position: static !important;
-    transform: none !important;
-  }
-}
-@media (max-width: 899.98px) {
   .clients-cases .card--keys {
     border-radius: 0 0 24px 24px;
   }
@@ -14036,46 +13987,6 @@ main {
 .tenders-keys--list.slim + .pagination {
   margin-top: 16px;
 }
-@media (min-width: 1480px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 10px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 10px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 10px !important;
-  }
-}
-@media (min-width: 1600px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--prev-btn {
-    left: 10px !important;
-  }
-}
-@media (min-width: 1480px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 10px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 10px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 10px !important;
-  }
-}
-@media (min-width: 1600px) {
-  .tenders-keys--list.slim + .pagination:not([id=gallery-pagination]) .pagination--next-btn {
-    right: 10px !important;
-  }
-}
 
 #tenders-keys-pagination {
   display: flex;
@@ -14189,12 +14100,6 @@ main {
 }
 .portfolio-keys .pagination {
   margin: 0;
-}
-@media (max-width: 719.98px) {
-  .portfolio-keys .pagination .pagination--prev-btn, .portfolio-keys .pagination .pagination--next-btn {
-    position: static !important;
-    transform: none !important;
-  }
 }
 .portfolio-keys > .container > .button-link {
   margin: 32px 0 0 auto;
@@ -14646,50 +14551,6 @@ main {
 }
 .portfolio-page .card--portfolio:focus-within .card-body {
   transform: translateY(0);
-}
-.portfolio-page .portfolio-section-slider .pagination {
-  position: static;
-}
-@media (max-width: 719.98px) {
-  .portfolio-page .portfolio-section-slider .pagination {
-    position: relative;
-  }
-}
-@media (min-width: 720px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--prev-btn {
-    left: 4px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--prev-btn {
-    left: 16px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--prev-btn {
-    left: -8px !important;
-  }
-}
-@media (min-width: 720px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--next-btn {
-    right: 4px !important;
-  }
-}
-@media (min-width: 1500px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--next-btn {
-    right: 16px !important;
-  }
-}
-@media (min-width: 1550px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--next-btn {
-    right: -8px !important;
-  }
-}
-@media (max-width: 719.98px) {
-  .portfolio-page .portfolio-section-slider .pagination .pagination--prev-btn, .portfolio-page .portfolio-section-slider .pagination .pagination--next-btn {
-    position: static !important;
-    transform: none !important;
-  }
 }
 @media (max-width: 719.98px) {
   .portfolio-page #site-slider {
@@ -15272,9 +15133,18 @@ main {
   display: none;
 }
 @media (max-width: 899.98px) {
+  .portfolio-seo-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .portfolio-seo-slider-controls .portfolio-slider-counter {
+    margin: 0;
+  }
   .portfolio-seo-slider-controls .portfolio-slider-prev,
   .portfolio-seo-slider-controls .portfolio-slider-next {
-    position: absolute;
     display: flex;
     padding: 5px;
     border-radius: 50%;
@@ -15351,14 +15221,6 @@ main {
   .portfolio-seo-slider-controls .portfolio-slider-prev i,
   .portfolio-seo-slider-controls .portfolio-slider-next i {
     display: inline-flex;
-  }
-  .portfolio-seo-slider-controls .portfolio-slider-prev {
-    left: 0;
-    transform: translateX(-50%);
-  }
-  .portfolio-seo-slider-controls .portfolio-slider-next {
-    right: 0;
-    transform: translateX(50%);
   }
 }
 

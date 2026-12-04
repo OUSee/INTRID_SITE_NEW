@@ -2424,20 +2424,6 @@ const portfolioCardsSlider = () => {
     nextBtn.style.pointerEvents = isLastVisibleRow && !nextUrl ? "none" : "";
   };
 
-  const updateControlsPosition = () => {
-    const controls = getControls();
-    const prevBtn = controls.querySelector(".portfolio-slider-prev");
-    const nextBtn = controls.querySelector(".portfolio-slider-next");
-
-    const sliderRect = slider.getBoundingClientRect();
-    const controlsRect = controls.getBoundingClientRect();
-
-    const top = sliderRect.top - controlsRect.top + sliderRect.height / 2;
-
-    prevBtn.style.top = `${top}px`;
-    nextBtn.style.top = `${top}px`;
-  };
-
   // const updateKeyCard = () => {
   //   const keyArea = block.querySelector(".card-key-area");
 
@@ -2501,8 +2487,6 @@ const portfolioCardsSlider = () => {
     updateKeyCard();
     updateCounter();
     updateButtons();
-    updateControlsPosition();
-
     if (currentIndex + visibleSlidesCount >= slides.length) {
       loadMore();
     }
@@ -2877,32 +2861,6 @@ const portfolioSeoSlider = () => {
     nextBtn.style.pointerEvents = isLastSlide && !nextUrl ? "none" : "";
   };
 
-  const updateControlsPosition = () => {
-    if (!isInitialized) return;
-
-    const controls = getControls();
-    const prevBtn = controls.querySelector(".portfolio-slider-prev");
-    const nextBtn = controls.querySelector(".portfolio-slider-next");
-    const activeSlide = slides[currentIndex] || slider;
-    const infoPanel = activeSlide.querySelector(".info-panel") || activeSlide;
-    const targetRect = infoPanel.getBoundingClientRect();
-    const controlsRect = controls.getBoundingClientRect();
-    const top = targetRect.top - controlsRect.top + targetRect.height / 2;
-
-    prevBtn.style.top = `${top}px`;
-    nextBtn.style.top = `${top}px`;
-  };
-
-  const scheduleControlsPositionUpdate = () => {
-    if (!isInitialized) return;
-
-    updateControlsPosition();
-    requestAnimationFrame(updateControlsPosition);
-    setTimeout(updateControlsPosition, 80);
-    setTimeout(updateControlsPosition, 180);
-    setTimeout(updateControlsPosition, 360);
-  };
-
   const updateSlider = () => {
     if (!isInitialized) return;
 
@@ -2928,8 +2886,6 @@ const portfolioSeoSlider = () => {
     updateActiveSlides();
     updateCounter();
     updateButtons();
-    updateControlsPosition();
-
     if (currentIndex + visibleSlidesCount >= slides.length) {
       loadMore();
     }
@@ -3102,11 +3058,6 @@ const portfolioSeoSlider = () => {
     document.addEventListener("touchend", handleTouchEnd, false);
     document.addEventListener("touchcancel", handleTouchEnd, false);
     slider.addEventListener("mousedown", mouseDownHandler, false);
-    document.addEventListener(
-      "portfolioSeoTablesStateChanged",
-      scheduleControlsPositionUpdate,
-    );
-
     updateSlider();
   }
 
@@ -3140,11 +3091,6 @@ const portfolioSeoSlider = () => {
     document.removeEventListener("touchend", handleTouchEnd);
     document.removeEventListener("touchcancel", handleTouchEnd);
     slider.removeEventListener("mousedown", mouseDownHandler);
-    document.removeEventListener(
-      "portfolioSeoTablesStateChanged",
-      scheduleControlsPositionUpdate,
-    );
-
     delete slider.dataset.portfolioSeoSliderInitialized;
   }
 
@@ -3321,6 +3267,15 @@ function sliderInitialize(targetSliderId = null) {
     const handleSliderArrows = () => {
       const setArrowPosition = (btn, side) => {
         if (!btn || !btn.isConnected) return;
+
+        if (pagination?.contains(btn)) {
+          btn.style.position = "";
+          btn.style.top = "";
+          btn.style.left = "";
+          btn.style.right = "";
+          btn.style.transform = "";
+          return;
+        }
 
         const btnParent = btn.offsetParent || btn.parentElement;
         if (!btnParent) return;
@@ -3604,10 +3559,7 @@ function sliderInitialize(targetSliderId = null) {
       });
     };
 
-    // Повторно пересчитываем геометрию после того, как открытый popup
-    // закончит transform-анимацию. getBoundingClientRect() во время scale()
-    // даёт промежуточные координаты, из-за чего стрелки при первом открытии
-    // визуально уходят от центра.
+    // Пересчитываем размеры слайдов после завершения анимации popup.
     const popup = slider.closest(".popup");
     const handlePopupTransitionEnd = (event) => {
       if (event.target !== popup || !popup.classList.contains("open")) return;
@@ -3977,7 +3929,13 @@ function gallerySelector(initialGallery = null) {
     });
 
     if (onLoad) {
-      window[onLoad]();
+      requestAnimationFrame(() => {
+        if (onLoad === "sliderInitialise") {
+          sliderInitialize(gallery.id);
+        } else if (typeof window[onLoad] === "function") {
+          window[onLoad]();
+        }
+      });
     }
   };
 

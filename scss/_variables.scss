@@ -350,13 +350,6 @@ $tab-main-count: 3;
       }
     }
   }
-
-  & + .pagination {
-    & > .pagination--next-btn,
-    & > .pagination--prev-btn {
-      position: absolute;
-    }
-  }
 }
 
 [id] {
@@ -2010,44 +2003,6 @@ form {
   &--prev-btn,
   &--next-btn {
     @include pagination-panel-btn;
-  }
-
-  &:not([id="gallery-pagination"]) {
-    & .pagination--prev-btn {
-      @media (min-width: 1480px) {
-        left: 16px !important;
-      }
-
-      @media (min-width: 1500px) {
-        left: 12.5px !important;
-      }
-
-      @media (min-width: 1550px) {
-        left: -4px !important;
-      }
-
-      @media (min-width: 1600px) {
-        left: -20px !important;
-      }
-    }
-
-    & .pagination--next-btn {
-      @media (min-width: 1480px) {
-        right: 16px !important;
-      }
-
-      @media (min-width: 1500px) {
-        right: 12.5px !important;
-      }
-
-      @media (min-width: 1550px) {
-        right: -4px !important;
-      }
-
-      @media (min-width: 1600px) {
-        right: -20px !important;
-      }
-    }
   }
 
   &--prev-btn i.left {
