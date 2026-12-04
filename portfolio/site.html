@@ -207,21 +207,21 @@
                     <!-- select for tabs-buttons -->
                     <div class="nice-wrapper nice-wrapper--simple nice-wrapper--portfolio mw-300 mb-16"
                         data-tabs-buttons="">
-                        <div class="nice-select w-100" tabindex="0">
+                        <div class="nice-select w-100" tabindex="0" role="combobox" aria-label="Тип сайта" aria-expanded="false" aria-controls="portfolio-site-types" aria-haspopup="listbox">
                             <span class="current">Все типы сайтов</span>
-                            <ul class="list">
-                                <label data-value="0" for="portfolio-filter-0" class="option d-flex w-100 h-100"
-                                    data-type="all">Все типы сайтов</label>
-                                <label data-value="1" for="portfolio-filter-1" class="option d-flex w-100 h-100"
-                                    data-type="landig-page">Landing Page</label>
-                                <label data-value="2" for="portfolio-filter-2" class="option d-flex w-100 h-100"
-                                    data-type="corp-site">Корпоративный сайт</label>
-                                <label data-value="3" for="portfolio-filter-3" class="option d-flex w-100 h-100"
-                                    data-type="online-store">Интернет-магазин</label>
-                                <label data-value="5" for="portfolio-filter-5" class="option d-flex w-100 h-100"
-                                    data-type="tender-portal">Тендерный портал</label>
-                                <label data-value="4" for="portfolio-filter-4" class="option d-flex w-100 h-100"
-                                    data-type="informational-portal">Информационный портал</label>
+                            <ul class="list" id="portfolio-site-types" role="listbox" aria-hidden="true">
+                                <li id="portfolio-site-option-0" role="option" data-value="0" data-radio-id="portfolio-filter-0" class="option d-flex w-100 h-100"
+                                    data-type="all">Все типы сайтов</li>
+                                <li id="portfolio-site-option-1" role="option" data-value="1" data-radio-id="portfolio-filter-1" class="option d-flex w-100 h-100"
+                                    data-type="landig-page">Landing Page</li>
+                                <li id="portfolio-site-option-2" role="option" data-value="2" data-radio-id="portfolio-filter-2" class="option d-flex w-100 h-100"
+                                    data-type="corp-site">Корпоративный сайт</li>
+                                <li id="portfolio-site-option-3" role="option" data-value="3" data-radio-id="portfolio-filter-3" class="option d-flex w-100 h-100"
+                                    data-type="online-store">Интернет-магазин</li>
+                                <li id="portfolio-site-option-5" role="option" data-value="5" data-radio-id="portfolio-filter-5" class="option d-flex w-100 h-100"
+                                    data-type="tender-portal">Тендерный портал</li>
+                                <li id="portfolio-site-option-4" role="option" data-value="4" data-radio-id="portfolio-filter-4" class="option d-flex w-100 h-100"
+                                    data-type="informational-portal">Информационный портал</li>
                             </ul>
                         </div>
                     </div>
@@ -1625,18 +1625,18 @@
                     </div>
 
                     <div id="cases-pagination" class="pagination">
-                        <button class="pagination--prev-btn">
+                        <button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд" disabled>
                             <i class="icon-shevrone left"></i>
                         </button>
                         <div class="pagination--buttons-dots">
-                            <button class="pagination--btn-dot highlight"></button>
-                            <button class="pagination--btn-dot"></button>
-                            <button class="pagination--btn-dot"></button>
-                            <button class="pagination--btn-dot"></button>
-                            <button class="pagination--btn-dot"></button>
-                            <button class="pagination--btn-dot"></button>
+                            <button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+                            <button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+                            <button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
+                            <button type="button" class="pagination--btn-dot" aria-label="Слайд 4"></button>
+                            <button type="button" class="pagination--btn-dot" aria-label="Слайд 5"></button>
+                            <button type="button" class="pagination--btn-dot" aria-label="Слайд 6"></button>
                         </div>
-                        <button class="pagination--next-btn">
+                        <button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
                             <i class="icon-shevrone"></i>
                         </button>
                     </div>

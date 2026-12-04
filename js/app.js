@@ -3368,11 +3368,17 @@ function sliderInitialize(targetSliderId = null) {
       prevBtn.forEach((btn) => {
         btn.style.opacity = currentIndex === 0 ? "0" : "1";
         btn.style.pointerEvents = currentIndex === 0 ? "none" : "";
+        if (id === "cases-tabs-slider" && btn instanceof HTMLButtonElement) {
+          btn.disabled = currentIndex === 0;
+        }
       });
       nextBtn.forEach((btn) => {
         const disable = currentIndex + visibleSlidesCount >= slides.length;
         btn.style.opacity = disable ? "0" : "1";
         btn.style.pointerEvents = disable ? "none" : "";
+        if (id === "cases-tabs-slider" && btn instanceof HTMLButtonElement) {
+          btn.disabled = disable;
+        }
       });
       handleSliderArrows(); // <-- вызываем позиционирование стрелок при каждом обновлении
 
@@ -3391,6 +3397,7 @@ function sliderInitialize(targetSliderId = null) {
               dot.className = "pagination--btn-dot";
               dot.setAttribute("role", "button");
               dot.setAttribute("aria-label", `Слайд ${i + 1}`);
+              if (i === currentIndex) dot.setAttribute("aria-current", "true");
               if (i === currentIndex) dot.classList.add("highlight");
               dot.addEventListener("click", () => {
                 currentIndex = i;
@@ -4069,10 +4076,11 @@ const niceSelectJS = function (selectName, options) {
     option.classList.add("selected");
     let text = option.textContent;
     dropdown.querySelector(".current").textContent = text;
-    let originalSelect = dropdown.previousSibling;
-    originalSelect.value = option.getAttribute("data-value");
-    // Генерируем событие change для калькулятора
-    originalSelect.dispatchEvent(new Event("change"));
+    let originalSelect = dropdown.previousElementSibling;
+    if (originalSelect instanceof HTMLSelectElement) {
+      originalSelect.value = option.getAttribute("data-value");
+      originalSelect.dispatchEvent(new Event("change"));
+    }
     // console.log(
     // 	`dispatched change on ${originalSelect.id}, value=${originalSelect.value}`,
     // );
@@ -9462,7 +9470,7 @@ function initTabsToSelect(root = document) {
     const select = component.querySelector(".nice-select");
     const current = select?.querySelector(".current");
     const options = [
-      ...component.querySelectorAll("[data-tabs-buttons] .option[for]"),
+      ...component.querySelectorAll("[data-tabs-buttons] .option[for], [data-tabs-buttons] .option[data-radio-id]"),
     ];
     const radios = [
       ...component.querySelectorAll('.nav-tabs input[type="radio"][id]'),
@@ -9473,13 +9481,13 @@ function initTabsToSelect(root = document) {
     const setTooltipByRadio = (radio) => {
       const selectWrapper = component.querySelector("[data-tabs-buttons]");
       const options = [
-        ...component.querySelectorAll("[data-tabs-buttons] .option[for]"),
+        ...component.querySelectorAll("[data-tabs-buttons] .option[for], [data-tabs-buttons] .option[data-radio-id]"),
       ];
 
       if (!selectWrapper || !radio) return;
 
       const option = options.find(
-        (item) => item.getAttribute("for") === radio.id,
+        (item) => (item.dataset.radioId || item.getAttribute("for")) === radio.id,
       );
       const value = option?.dataset.value;
 
@@ -9498,13 +9506,17 @@ function initTabsToSelect(root = document) {
       if (!radio) return;
 
       const option = options.find(
-        (item) => item.getAttribute("for") === radio.id,
+        (item) => (item.dataset.radioId || item.getAttribute("for")) === radio.id,
       );
       if (!option) return;
 
       options.forEach((item) => {
         item.classList.toggle("selected", item === option);
-        item.setAttribute("aria-selected", item === option ? "true" : "false");
+        if (item.getAttribute("role") === "option") {
+          item.setAttribute("aria-selected", item === option ? "true" : "false");
+        } else {
+          item.removeAttribute("aria-selected");
+        }
       });
 
       current.textContent = option.textContent.trim();
@@ -9512,7 +9524,7 @@ function initTabsToSelect(root = document) {
     };
 
     const setRadioByOption = (option) => {
-      const radioId = option.getAttribute("for");
+      const radioId = option.dataset.radioId || option.getAttribute("for");
       const radio = component.querySelector(`#${CSS.escape(radioId)}`);
 
       if (!radio) return;
@@ -9527,6 +9539,52 @@ function initTabsToSelect(root = document) {
         setRadioByOption(option);
       });
     });
+
+    if (select.getAttribute("role") === "combobox") {
+      let activeIndex = 0;
+      const setActiveOption = (index) => {
+        activeIndex = Math.max(0, Math.min(index, options.length - 1));
+        options.forEach((option, i) => option.classList.toggle("focus", i === activeIndex));
+        select.setAttribute("aria-activedescendant", options[activeIndex].id);
+      };
+      const closeSelect = () => {
+        select.classList.remove("open");
+        options.forEach((option) => option.classList.remove("focus"));
+        select.removeAttribute("aria-activedescendant");
+      };
+      new MutationObserver(() => {
+        const open = select.classList.contains("open");
+        select.setAttribute("aria-expanded", String(open));
+        select.querySelector('[role="listbox"]').setAttribute("aria-hidden", String(!open));
+        if (!open) {
+          select.removeAttribute("aria-activedescendant");
+          options.forEach((option) => option.classList.remove("focus"));
+        } else {
+          setActiveOption(Math.max(0, options.findIndex((option) => option.classList.contains("selected"))));
+        }
+      }).observe(select, { attributes: true, attributeFilter: ["class"] });
+      select.addEventListener("keydown", (event) => {
+        if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+          event.preventDefault();
+          if (!select.classList.contains("open")) {
+            select.classList.add("open");
+          } else {
+            setActiveOption(activeIndex + (event.key === "ArrowDown" ? 1 : -1));
+          }
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (select.classList.contains("open")) {
+            setRadioByOption(options[activeIndex]);
+            closeSelect();
+          } else {
+            select.classList.add("open");
+          }
+        } else if (event.key === "Escape" || event.key === "Tab") {
+          closeSelect();
+        }
+      });
+      select.addEventListener("blur", closeSelect);
+    }
 
     radios.forEach((radio) => {
       radio.addEventListener("change", () => {
@@ -9624,7 +9682,7 @@ window.syncTabsToSelect = function (root = document) {
   root.querySelectorAll("[data-tabs-to-select]").forEach((component) => {
     const current = component.querySelector(".nice-select .current");
     const options = [
-      ...component.querySelectorAll("[data-tabs-buttons] .option[for]"),
+      ...component.querySelectorAll("[data-tabs-buttons] .option[for], [data-tabs-buttons] .option[data-radio-id]"),
     ];
     const checkedRadio = component.querySelector(
       '.nav-tabs input[type="radio"]:checked',
@@ -9633,14 +9691,18 @@ window.syncTabsToSelect = function (root = document) {
     if (!current || !checkedRadio) return;
 
     const option = options.find(
-      (item) => item.getAttribute("for") === checkedRadio.id,
+      (item) => (item.dataset.radioId || item.getAttribute("for")) === checkedRadio.id,
     );
     if (!option) return;
 
     options.forEach((item) => {
       const isActive = item === option;
       item.classList.toggle("selected", isActive);
-      item.setAttribute("aria-selected", isActive ? "true" : "false");
+      if (item.getAttribute("role") === "option") {
+        item.setAttribute("aria-selected", isActive ? "true" : "false");
+      } else {
+        item.removeAttribute("aria-selected");
+      }
     });
 
     current.textContent = option.textContent.trim();
