@@ -100,21 +100,75 @@ function pageIsScrolled() {
 
 function openMenu(menuElem) {
   if (menuElem.getAttribute("data-menu") === "open") {
-    menuElem.setAttribute("data-menu", "closed");
-    mainMenu.classList.remove("open");
-    document.documentElement.classList.remove("menu-open");
+    closeMenu();
   } else {
     menuElem.setAttribute("data-menu", "open");
-    mainMenu.classList.add("open");
+    menuElem.setAttribute("aria-expanded", "true");
+    mainMenu?.classList.add("open");
     document.documentElement.classList.add("menu-open");
   }
 }
 
 function closeMenu() {
-  document.querySelector(".header-burger").setAttribute("data-menu", "closed");
-  mainMenu.classList.remove("open");
+  menuOpenButtons.forEach((button) => {
+    button.setAttribute("data-menu", "closed");
+    button.setAttribute("aria-expanded", "false");
+  });
+  mainMenu?.classList.remove("open");
   document.documentElement.classList.remove("menu-open");
 }
+
+const desktopBurger = document.querySelector(".burger");
+const desktopMenuToggle = desktopBurger?.querySelector("#menuCheckbox");
+const mobileMenuToggle = document.querySelector(".header-burger");
+
+if (desktopMenuToggle) {
+  desktopMenuToggle.setAttribute("aria-label", "Меню");
+  desktopMenuToggle.setAttribute("aria-expanded", String(desktopMenuToggle.checked));
+  desktopMenuToggle.addEventListener("change", () => {
+    desktopMenuToggle.setAttribute("aria-expanded", String(desktopMenuToggle.checked));
+  });
+}
+
+mobileMenuToggle?.setAttribute(
+  "aria-expanded",
+  String(mobileMenuToggle.getAttribute("data-menu") === "open"),
+);
+
+function closeDesktopMenu() {
+  if (!desktopMenuToggle?.checked) return;
+  desktopMenuToggle.checked = false;
+  desktopMenuToggle.setAttribute("aria-expanded", "false");
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  if (desktopMenuToggle?.checked) {
+    if (!desktopBurger.contains(target) || target.closest(".burger-content a")) {
+      closeDesktopMenu();
+    }
+  }
+
+  if (mainMenu?.classList.contains("open")) {
+    const clickedOutside = !mainMenu.contains(target) && !mobileMenuToggle?.contains(target);
+    const clickedLink = mainMenu.contains(target) && target.closest("a") && !event.defaultPrevented;
+    if (clickedOutside || clickedLink) closeMenu();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  if (desktopMenuToggle?.checked) {
+    closeDesktopMenu();
+    desktopMenuToggle.focus();
+  } else if (mainMenu?.classList.contains("open")) {
+    closeMenu();
+    mobileMenuToggle?.focus();
+  }
+});
 
 function initDropdowns() {
   const menuDropdowns = document.querySelectorAll(".menu-dropdown");
@@ -418,6 +472,8 @@ function handleResize() {
     requestAnimationFrame(() => {
       if (window.innerWidth >= 1000) {
         closeMenu();
+      } else {
+        closeDesktopMenu();
       }
 
       initDropdowns();
