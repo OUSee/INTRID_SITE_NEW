@@ -4434,6 +4434,7 @@ form input[type=submit] {
   padding: 0 0 10px;
   color: var(--color-white);
   white-space: nowrap;
+  scrollbar-width: none;
   overflow-x: auto;
   overflow-y: hidden;
 }
@@ -4441,6 +4442,11 @@ form input[type=submit] {
   .breadcrumbs {
     top: 60px;
   }
+}
+.breadcrumbs::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .breadcrumbs > *:is(a) {
   color: var(--color-white);
