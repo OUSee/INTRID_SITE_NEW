@@ -2032,6 +2032,46 @@ form {
         background-color: var(--blue-main);
       }
     }
+
+    &:not(.pagination--buttons-numbers) {
+      gap: 4px;
+
+      & > button.pagination--btn-dot {
+        position: relative;
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+
+        &::before {
+          content: "";
+          width: 12px;
+          height: 12px;
+          border: 1px solid var(--color-white);
+          border-radius: 50%;
+        }
+
+        &.highlight,
+        &:hover {
+          border: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        &.highlight::before {
+          border-color: var(--blue-main);
+          background-color: var(--blue-main);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--blue-main);
+          outline-offset: 0;
+        }
+      }
+    }
   }
 
   &#cases-pagination {

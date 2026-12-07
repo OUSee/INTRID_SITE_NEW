@@ -3221,6 +3221,7 @@ function sliderInitialize(targetSliderId = null) {
     let prevBtn = [];
     let nextBtn = [];
     let navButtons = [];
+    let paginationDotsInitialized = false;
 
     // Всегда получаем актуальный набор слайдов. Это важно для галерей,
     // которые наполняются динамически только при первом открытии popup.
@@ -3393,7 +3394,7 @@ function sliderInitialize(targetSliderId = null) {
           ".pagination--buttons-dots",
         );
         if (dotsContainer) {
-          if (dotsContainer.children.length !== maxDots) {
+          if (!paginationDotsInitialized || dotsContainer.children.length !== maxDots) {
             dotsContainer.innerHTML = "";
             for (let i = 0; i < maxDots; i++) {
               const dot = document.createElement("button");
@@ -3409,6 +3410,7 @@ function sliderInitialize(targetSliderId = null) {
               dotsContainer.appendChild(dot);
             }
             navButtons = dotsContainer.querySelectorAll(".pagination--btn-dot");
+            paginationDotsInitialized = true;
           } else {
             navButtons.forEach((btn, i) => {
               btn.classList.toggle("highlight", i === currentIndex);
