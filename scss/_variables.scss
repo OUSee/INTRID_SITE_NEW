@@ -2003,6 +2003,10 @@ form {
   gap: 8px;
   margin-top: 32px;
 
+  &#cases-pagination {
+    margin-top: 16px;
+  }
+
   button {
     @include pagination-btn;
   }
@@ -4503,6 +4507,12 @@ button:hover,
             object-fit: contain;
             object-position: center;
           }
+        }
+      }
+
+      & .description {
+        @media (max-width: 899.98px) {
+          margin: 0;
         }
       }
     }
