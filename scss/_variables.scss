@@ -2074,6 +2074,33 @@ form {
     }
   }
 
+  &.has-dynamic-dots > .pagination--prev-btn,
+  &.has-dynamic-dots > .pagination--next-btn {
+    flex-shrink: 0;
+  }
+
+  &--buttons-dots.is-dynamic {
+    flex: 0 0 auto;
+    overflow: hidden;
+
+    & > button.pagination--btn-dot {
+      transform: translateX(var(--pagination-dot-offset, 0));
+      transition: transform 0.25s ease;
+
+      &[aria-hidden="true"] {
+        pointer-events: none;
+      }
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
   &#cases-pagination {
     @media (max-width: 899.98px) {
       display: flex;

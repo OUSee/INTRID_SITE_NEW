@@ -4609,6 +4609,28 @@ form input[type=submit] {
   outline: 2px solid var(--blue-main);
   outline-offset: 0;
 }
+.pagination.has-dynamic-dots > .pagination--prev-btn, .pagination.has-dynamic-dots > .pagination--next-btn {
+  flex-shrink: 0;
+}
+.pagination--buttons-dots.is-dynamic {
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+.pagination--buttons-dots.is-dynamic > button.pagination--btn-dot {
+  transform: translateX(var(--pagination-dot-offset, 0));
+  transition: transform 0.25s ease;
+}
+.pagination--buttons-dots.is-dynamic > button.pagination--btn-dot[aria-hidden=true] {
+  pointer-events: none;
+}
+.pagination--buttons-dots.is-dynamic > button.pagination--btn-dot:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagination--buttons-dots.is-dynamic > button.pagination--btn-dot {
+    transition: none;
+  }
+}
 @media (max-width: 899.98px) {
   .pagination#cases-pagination {
     display: flex;

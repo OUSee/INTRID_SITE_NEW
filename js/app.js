@@ -3278,6 +3278,66 @@ function sliderInitialize(targetSliderId = null) {
     let navButtons = [];
     let paginationDotsInitialized = false;
 
+    const updatePaginationWindow = (dotsContainer) => {
+      const dots = Array.from(navButtons);
+      if (!dots.length || !pagination.parentElement) return;
+
+      const parentStyle = getComputedStyle(pagination.parentElement);
+      const parentWidth = pagination.parentElement.clientWidth -
+        parseFloat(parentStyle.paddingLeft) - parseFloat(parentStyle.paddingRight);
+      const paginationStyle = getComputedStyle(pagination);
+      const maxWidth = parseFloat(paginationStyle.maxWidth);
+      const paginationWidth = Number.isFinite(maxWidth) ? Math.min(parentWidth, maxWidth) : parentWidth;
+      const siblings = Array.from(pagination.children).filter((child) => {
+        const style = getComputedStyle(child);
+        return child !== dotsContainer && style.display !== "none" &&
+          style.position !== "absolute" && style.position !== "fixed";
+      });
+      const siblingWidth = siblings.reduce((total, child) => {
+        const style = getComputedStyle(child);
+        return total + child.getBoundingClientRect().width +
+          parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+      }, 0);
+      const availableWidth = paginationWidth - siblingWidth -
+        parseFloat(paginationStyle.paddingLeft) - parseFloat(paginationStyle.paddingRight) -
+        (parseFloat(paginationStyle.columnGap) || 0) * siblings.length;
+      const dotWidth = parseFloat(getComputedStyle(dots[0]).width);
+      const dotGap = parseFloat(getComputedStyle(dotsContainer).columnGap) || 0;
+      if (availableWidth <= 0 || !dotWidth) return;
+
+      const capacity = Math.max(1, Math.floor((availableWidth + dotGap) / (dotWidth + dotGap)));
+      const isDynamic = dots.length > capacity;
+      const visibleCount = isDynamic ? Math.min(5, capacity) : dots.length;
+      const start = isDynamic
+        ? Math.max(0, Math.min(currentIndex - Math.floor(visibleCount / 2), dots.length - visibleCount))
+        : 0;
+
+      const focusedIndex = dots.indexOf(document.activeElement);
+      if (focusedIndex !== -1 && (focusedIndex < start || focusedIndex >= start + visibleCount)) {
+        dots[currentIndex].focus({ preventScroll: true });
+      }
+
+      pagination.classList.toggle("has-dynamic-dots", isDynamic);
+      dotsContainer.classList.toggle("is-dynamic", isDynamic);
+      if (isDynamic) {
+        dotsContainer.style.width = `${visibleCount * dotWidth + (visibleCount - 1) * dotGap}px`;
+        dotsContainer.style.setProperty("--pagination-dot-offset", `${-start * (dotWidth + dotGap)}px`);
+      } else {
+        dotsContainer.style.removeProperty("width");
+        dotsContainer.style.removeProperty("--pagination-dot-offset");
+      }
+      dots.forEach((dot, index) => {
+        const hidden = isDynamic && (index < start || index >= start + visibleCount);
+        if (hidden) {
+          dot.setAttribute("aria-hidden", "true");
+          dot.tabIndex = -1;
+        } else {
+          dot.removeAttribute("aria-hidden");
+          dot.removeAttribute("tabindex");
+        }
+      });
+    };
+
     // Всегда получаем актуальный набор слайдов. Это важно для галерей,
     // которые наполняются динамически только при первом открытии popup.
     const getSlides = () =>
@@ -3427,7 +3487,7 @@ function sliderInitialize(targetSliderId = null) {
       prevBtn.forEach((btn) => {
         btn.style.opacity = currentIndex === 0 ? "0" : "1";
         btn.style.pointerEvents = currentIndex === 0 ? "none" : "";
-        if (id === "cases-tabs-slider" && btn instanceof HTMLButtonElement) {
+        if (btn instanceof HTMLButtonElement) {
           btn.disabled = currentIndex === 0;
         }
       });
@@ -3435,7 +3495,7 @@ function sliderInitialize(targetSliderId = null) {
         const disable = currentIndex + visibleSlidesCount >= slides.length;
         btn.style.opacity = disable ? "0" : "1";
         btn.style.pointerEvents = disable ? "none" : "";
-        if (id === "cases-tabs-slider" && btn instanceof HTMLButtonElement) {
+        if (btn instanceof HTMLButtonElement) {
           btn.disabled = disable;
         }
       });
@@ -3462,6 +3522,18 @@ function sliderInitialize(targetSliderId = null) {
                 currentIndex = i;
                 updateSlider();
               });
+              dot.addEventListener("keydown", (event) => {
+                let nextIndex;
+                if (event.key === "ArrowRight") nextIndex = Math.min(i + 1, maxDots - 1);
+                else if (event.key === "ArrowLeft") nextIndex = Math.max(i - 1, 0);
+                else if (event.key === "Home") nextIndex = 0;
+                else if (event.key === "End") nextIndex = maxDots - 1;
+                else return;
+                event.preventDefault();
+                currentIndex = nextIndex;
+                updateSlider();
+                navButtons[nextIndex]?.focus({ preventScroll: true });
+              });
               dotsContainer.appendChild(dot);
             }
             navButtons = dotsContainer.querySelectorAll(".pagination--btn-dot");
@@ -3473,6 +3545,7 @@ function sliderInitialize(targetSliderId = null) {
               else btn.removeAttribute("aria-current");
             });
           }
+          updatePaginationWindow(dotsContainer);
         }
       }
     };
@@ -3488,6 +3561,12 @@ function sliderInitialize(targetSliderId = null) {
         ...pagination.querySelectorAll(".pagination--next-btn"),
       ];
       navButtons = pagination.querySelectorAll(".pagination--btn-dot");
+      prevBtn.forEach((btn) => {
+        if (!btn.hasAttribute("aria-label")) btn.setAttribute("aria-label", "Предыдущий слайд");
+      });
+      nextBtn.forEach((btn) => {
+        if (!btn.hasAttribute("aria-label")) btn.setAttribute("aria-label", "Следующий слайд");
+      });
     }
 
     // Обработчики стрелок
