@@ -3,7 +3,8 @@
 
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, shrink-to-fit=no, user-scalable=no" />
 	<link rel="icon" type="x-icon" href="./src/images/favicon.ico">
 	<title>
 		Портфолио веб-студии INTRID
@@ -15,6 +16,15 @@
 
 <body>
 	<div id="preloader">
+		<div class="flying-orb">
+			<img src="./src/images/orb-with-logo.webp" fetchpriority="high" alt="">
+			<div class="water-ripple">
+				<div class="ripple-circle"></div>
+				<div class="ripple-circle"></div>
+				<div class="ripple-circle"></div>
+				<div class="ripple-circle"></div>
+			</div>
+		</div>
 	</div>
 	<!-- NAVBAR -->
 	<header class="header">
@@ -160,8 +170,8 @@
 						</a>
 						<hr>
 						<a href="./calculator.html" class="button button-highlight mt-32">
-                            Заказать сайт
-                        </a>
+							Заказать сайт
+						</a>
 					</div>
 				</div>
 
@@ -174,771 +184,1815 @@
 			</div>
 		</div>
 	</header>
-	<main>
+
+	<section class="breadcrumbs-wrapper container">
+		<div class="breadcrumbs"><a href="/">Главная</a>
+			<span>-</span>
+			<span class="link-disabled">Портфолио</span>
+		</div>
+	</section>
+
+	<main class="portfolio-page">
 		<!-- hero-section -->
 		<section class="section-main container">
-			<div class="breadcrumbs">
-				<a href="./">Главная</a>
-				<span>-</span>
-				<a href="#" class="link-disabled">Портфолио</a>
-			</div>
-
 			<div class="section-main--block">
-				<h1 class="w-fit underlined">
-					Портфолио
-				</h1>
+				<h1 class="w-fit underlined m-0">Портфолио</h1>
+			</div>
+		</section>
+
+		<!-- our_cases -->
+		<section class="clients-cases" id="cases">
+			<div class="container">
+				<div class="portfolio-cases-content">
+					<div class="portfolio-heading d-flex align-center flex-nowrap gap-20 mb-32">
+						<h2 class="underlined w-fit m-0">Наши кейсы</h2>
+						<div class="portfolio-count portfolio-heading-count">
+							<div>
+								<img src="./src/images/olive-left.webp" alt="" class="olive-left">
+								<span class="large-number" data-counter-value="6">6</span>
+								<img src="./src/images/olive-left.webp" alt="" class="olive-right">
+							</div>
+						</div>
+					</div>
+
+					<div id="cases-tabs-slider" data-slider="cases-tabs-slider" class="blocks">
+						<div class="cases-tabs">
+							<div class="cases-buttons">
+								<label for="cases-tab-1" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-1" checked>
+									<img src="./src/images/molvest-logo.webp" alt="logo">
+									<p>КОМПАНИЯ «МОЛВЕСТ»</p>
+									<span class="case-number">КЕЙС №1</span>
+								</label>
+								<label for="cases-tab-2" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-2">
+									<img src="./src/icons/vinlam.svg" alt="logo">
+									<p>КОМПАНИЯ «VINLAM»</p>
+									<span class="case-number">КЕЙС №2</span>
+								</label>
+								<label for="cases-tab-3" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-3">
+									<img src="./src/icons/spartak.svg" alt="">
+									<p>КИНОТЕАТР «СПАРТАК»</p>
+									<span class="case-number">КЕЙС №3</span>
+								</label>
+								<label for="cases-tab-4" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-4">
+									<img src="./src/icons/ng-prom.svg" alt="logo">
+									<p>КОМПАНИЯ <span class="text-unbreakable">«НГ-ПРОМ»</span></p>
+									<span class="case-number">КЕЙС №4</span>
+								</label>
+								<label for="cases-tab-5" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-5">
+									<img src="./src/icons/svg-incomed.svg" alt="logo">
+									<p>МЕДИЦИНСКАЯ КОМПАНИЯ</p>
+									<span class="case-number">КЕЙС №5</span>
+								</label>
+								<label for="cases-tab-6" class="case-tab-button">
+									<input type="radio" name="case-radio" id="cases-tab-6">
+									<img src="./src/icons/krepej.svg" alt="logo">
+									<p>КОМПАНИЯ «КРЕПЁЖ СВ»</p>
+									<span class="case-number">КЕЙС №6</span>
+								</label>
+							</div>
+							<div class="cases-content">
+								<!-- molvest -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/images/molvest-logo.webp" alt="logo">
+										<p>КОМПАНИЯ «МОЛВЕСТ»</p>
+									</div>
+									<a href="./case/case-molvest.html" class="card--keys big" title="Кейс «Молвест»: тендерный портал для логистики">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Экономия более 500 000 рублей в&nbsp;месяц на логистике
+												</p>
+												<p class="description">
+													Разработка и внедрение тендерного портала как способ оптимизировать
+													расходы на логистику
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Отдел логистики:
+														</legend>
+														<p>
+															несколько менеджеров, которые <span
+																class="highlight">вручную
+																обрабатывают заявки</span>, ведут переговоры с
+															перевозчиками,
+															сравнивают
+															цены и
+															контролируют исполнение заказов
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Грузоперевозчики:
+														</legend>
+														<p>
+															<span class="highlight">30</span> транспортных компаний, с
+															которыми работа ведется <span class="highlight">в ручном
+																режиме</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Цена на грузоперевозки:
+														</legend>
+														<p>
+															<span class="highlight">Высокая</span> - по прайсу
+															перевозчиков, кто первым принял заявку
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Отдел логистики:
+														</legend>
+														<p>
+															<span class="highlight">один оператор</span> портала,
+															который
+															размещает заявки в <span
+																class="highlight">автоматизированной</span>
+															системе, а
+															алгоритмы сами проводят аукционы,
+															выбирают лучшие предложения и фиксируют сделку
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Грузоперевозчики:
+														</legend>
+														<p>
+															<span class="highlight">270+</span> перевозчиков в единой
+															цифровой системе, где они конкурируют в онлайн-аукционах
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Цена на грузоперевозки:
+														</legend>
+														<p>
+															<span class="highlight">Минимальная -</span> по итогам
+															онлайн-аукционов
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</a>
+								</div>
+								<!-- vinlam -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/icons/vinlam.svg" alt="logo">
+										<p>КОМПАНИЯ «VINLAM»</p>
+									</div>
+									<div class="card--keys big case-card--no-hover">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Создание интернет-магазина ИИ-рекомендациями
+												</p>
+												<p class="description">
+													Разработка высококонверсионного сайта с глубокой аналитикой и
+													нейросетевыми
+													технологиями
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Удобство для клиентов:
+														</legend>
+														<p>
+															<span class="highlight"> неудобный</span> интерфейс
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Обработка заказов:
+														</legend>
+														<p>
+															<span class="highlight">ручной ввод</span> данных
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Конкуренция:
+														</legend>
+														<p>
+															<span class="highlight">потеря клиентов </span> из-за
+															отсутствия
+															цифровых
+															инструментов
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Каталог продукции:
+														</legend>
+														<p>
+															обновление актуального ассортимента
+															<span class="highlight">неоптимизировано</span>
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Удобство для клиентов:
+														</legend>
+														<p>
+															<span class="highlight">фильтры</span> по типу покрытия,
+															цене и
+															другим параметрам
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Снижение ошибок:
+														</legend>
+														<p>
+															автоматические проверка и оформление
+															заказов <span class="highlight">сократили ручные
+																правки</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Рост продаж:
+														</legend>
+														<p>
+															<span class="highlight">увеличение конверсии запросов</span>
+															в
+															продажи
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Персонализация предложений:
+														</legend>
+														<p>
+															<span class="highlight">система рекомендаций</span> на
+															основе истории покупок, популярных товаров и других метрик
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</div>
+								</div>
+								<!-- spartak -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/icons/spartak.svg" alt="">
+										<p>КИНОТЕАТР «СПАРТАК»</p>
+									</div>
+									<a href="./case/case-spartak.html" class="card--keys big" title="Кейс кинотеатра «Спартак»: разработка сайта">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Разработка нового сайта для культового кинотеатра Воронежа
+												</p>
+												<p class="description">
+													История создания самого популярного и посещаемого сайта воронежского
+													кинотеатра.
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Дизайн:
+														</legend>
+														<p>
+															<span class="highlight">Устаревший</span> не соответствует
+															стандартам
+															юзабилити
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Интерфейсы:
+														</legend>
+														<p>
+															Неудобные, <span class="highlight">отсутствует адаптация под
+																мобильные устройства</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Система администрирования:
+														</legend>
+														<p>
+															<span class="highlight">UMI.CMS</span> – коробочное
+															решение с ограниченными возможностями кастомизации
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Интеграция с TicketSoft:
+														</legend>
+														<p>
+															Частичная, <span class="highlight">не покрывает</span>
+															все бизнес-процессы
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Дизайн:
+														</legend>
+														<p>
+															<span class="highlight">Современный и интуитивно
+																понятный</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Интерфейсы:
+														</legend>
+														<p>
+															<span class="highlight">новые и адаптированные</span> под
+															различные
+															устройства
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Система администрирования:
+														</legend>
+														<p>
+															<span class="highlight">iCMS</span> – гибкая и мощная
+															система,
+															<span class="color-blue-tag">внесенная в
+																реестр
+																российского
+																ПО</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Интеграция с TicketSoft:
+														</legend>
+														<p>
+															<span class="highlight">полная автоматизация</span>
+															обмена данными, устранение ручных операций
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</a>
+								</div>
+								<!-- ng-prom -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/icons/ng-prom.svg" alt="logo">
+										<p>КОМПАНИЯ <span class="text-unbreakable">«НГ-ПРОМ»</span></p>
+									</div>
+									<div class="card--keys big case-card--no-hover">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Автоматизация процессов и круглосуточные продажи в интернет-магазине
+												</p>
+												<p class="description">
+													Разработка эффективного интернет-магазина запасных частей и
+													материалов
+													для
+													ремонта
+													спецтехники
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Охват:
+														</legend>
+														<p>
+															продажи только через <span class="highlight">прямые
+																переговоры и
+																телефонные звонки</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Заказы:
+														</legend>
+														<p>
+															процесс обработки заказов выполняется <span
+																class="highlight">вручную</span>,
+															что увеличивает вероятность ошибок
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Узнаваемость бренда:
+														</legend>
+														<p>
+															<span class="highlight">низкая</span>, клиенты уходят к
+															конкурентам
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Онлайн-присутствие:
+														</legend>
+														<p>
+															<span class="highlight">отсутствует</span>, нет инструментов
+															для привлечения клиентов
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Расширение географии продаж:
+														</legend>
+														<p>
+															доля удалённых клиентов
+															<span class="highlight">выросла на 35%.</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Автоматизация процессов:
+														</legend>
+														<p>
+															заказы оформляются через
+															корзину, <span class="highlight">интеграция с 1С</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Рост узнаваемости:
+														</legend>
+														<p>
+
+															увеличение конверсии запросов в продажи <span
+																class="highlight">на 25%
+															</span>
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Маркетинговые инструменты:
+														</legend>
+														<p>
+															email-рассылки,
+															push-уведомления и <span class="highlight">таргетированная
+																реклама</span>
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</div>
+								</div>
+								<!-- inco-med -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/icons/svg-incomed.svg" alt="logo">
+										<p>МЕДИЦИНСКАЯ КОМПАНИЯ</p>
+									</div>
+									<a href="./case/case-inkomed.html" class="card--keys big" title="Кейс «Инко-Мед»: корпоративный портал с CRM">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Из сайта визитки в корпоративный портал со встрроенной CRM.
+												</p>
+												<p class="description">
+													Автоматизация помогает секономить очень много времени, как для
+													клиентов,
+													так
+													и
+													для
+													администраторов и менеджеров порталов.
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Дизайн:
+														</legend>
+														<p>
+															<span class="highlight">упрощенный</span> сайт-визитка без
+															функциональности и продуманных UI/UX-интерфейсов
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Единая база партнеров:
+														</legend>
+														<p>
+															<span class="highlight">отсутствует</span>, данные
+															разрознены
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Обработка заявок:
+														</legend>
+														<p>
+															<span class="highlight">хаотичная</span> (вручную в таблицах
+															Excel или на бумаге)
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Тарифные планы:
+														</legend>
+														<p>
+															В виде громоздких и трудночитаемых таблиц, которые <span
+																class="highlight">сложны для понимания</span>
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Дизайн:
+														</legend>
+														<p>
+															<span class="highlight">Современный</span>, понятный для
+															всех
+															пользователей
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Единая база партнеров:
+														</legend>
+														<p>
+															<span class="highlight">Удобное управление
+																администрированием</span>, централизованное управление,
+															прозрачность
+															взаимодействия
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Обработка заявок:
+														</legend>
+														<p>
+															<span class="highlight">Онлайн</span>, в личном кабинете
+															операторов
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Тарифные планы:
+														</legend>
+														<p>
+															Без громоздких таблиц, <span class="highlight">только
+																удобные
+																калькуляторы<span>
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</a>
+								</div>
+								<!-- krepezh -->
+								<div class="tab-content">
+									<div class="case-tab-button">
+										<img src="./src/icons/krepej.svg" alt="logo">
+										<p>КОМПАНИЯ «КРЕПЁЖ СВ»</p>
+									</div>
+									<a href="./case/case-krepezh.html" class="card--keys big" title="Кейс «Крепёж СВ»: тендерный портал для закупок">
+										<div class="card-header">
+											<div>
+												<p class="title_h4 underlined w-fit">
+													Экономия более <span class="color-blue">500&nbsp;000 рублей</span> в
+													месяц
+													на
+													закупках
+												</p>
+												<p class="description">
+													Корпоративный тендерный портал - лучший способ закупать продукцию по
+													оптимальной
+													цене
+												</p>
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="card card--result fields min">
+												<div class="card-header">
+													Вводные данные
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Отдел закупок:
+														</legend>
+														<p>
+															<span class="highlight">3</span> менеджера <span
+																class="highlight">вручную</span> обрабатывали
+															заказы, что требовало больших временных затрат.
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Закупочные цены:
+														</legend>
+														<p>
+															<span class="highlight">высокие</span>, так как закупали
+															только
+															по прайсу поставщиков без
+															анализа рынка.
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Процесс закупки:
+														</legend>
+														<p>
+															отдельная <span class="highlight">индивидуальная
+																заявка</span>
+															каждому поставщику и контроль на
+															каждом этапе
+														</p>
+													</fieldset>
+												</div>
+											</div>
+											<div class="from-to-arrows">
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+												<i class="icon-arrow"></i>
+											</div>
+											<div class="card card--result fields min to">
+												<div class="card-header">
+													Результат
+												</div>
+												<div class="card-body">
+													<fieldset>
+														<legend>
+															Отдел закупок:
+														</legend>
+														<p>
+															сократился до <span class="highlight">1 менеджера</span>,
+															так
+															как
+															основные процессы
+															автоматизированы.
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Закупочные цены:
+														</legend>
+														<p>
+															<span class="highlight">снизились</span> благодаря
+															онлайн-аукционам и автоматическому подбору
+															лучших предложений.
+														</p>
+													</fieldset>
+													<fieldset>
+														<legend>
+															Процесс закупки:
+														</legend>
+														<p>
+															стал <span class="highlight">быстрее и точнее</span> за счет
+															полной автоматизации от поиска
+															поставщика до оформления заказа.
+														</p>
+													</fieldset>
+												</div>
+											</div>
+										</div>
+
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="cases-pagination" class="pagination">
+						<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
+							<i class="icon-shevrone left"></i>
+						</button>
+						<div class="pagination--buttons-dots">
+							<button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+							<button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+							<button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
+							<button type="button" class="pagination--btn-dot" aria-label="Слайд 4"></button>
+							<button type="button" class="pagination--btn-dot" aria-label="Слайд 5"></button>
+							<button type="button" class="pagination--btn-dot" aria-label="Слайд 6"></button>
+						</div>
+						<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
+							<i class="icon-shevrone"></i>
+						</button>
+					</div>
+				</div>
 			</div>
 		</section>
 
 		<!-- our_sites -->
 		<section class="portfolio-keys">
 			<div class="container">
-				<div class="d-flex flex-row flex-lg-column flex-wrap align-end align-lg-center justify-between gap-20 mb-32">
-					<div class="portfolio-count">
-						<div>
-							<img src="./src/images/olive-left.webp" alt="olive-left" class="olive-left">
-							<span class="large-number" data-counter-value="280">280</span>
-							<img src="./src/images/olive-left.webp" alt="olive-right" class="olive-right">
+				<div class="d-flex flex-column gap-32">
+					<div class="portfolio-sites-heading d-flex align-center justify-between gap-20 gap-lg-8">
+						<div class="portfolio-heading d-flex align-center flex-nowrap gap-20 gap-lg-4">
+							<h2 class="underlined w-fit m-0"><span class="d-md-none">Разработано сайтов</span><span
+									class="portfolio-heading-short">Сайты</span></h2>
+							<div class="portfolio-count portfolio-heading-count">
+								<div>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-left">
+									<span class="large-number" data-counter-value="280">280</span>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-right">
+								</div>
+							</div>
 						</div>
-						<span class="title_h4">сайтов разработано</span>
+						<a href="./portfolio/site.html" class="button-highlight d-lg-none">Смотреть все <i
+								class="icon-arrow_wide"></i></a>
+						<a href="./portfolio/site.html" class="button-link small d-none d-lg-flex">Смотреть все <i
+								class="icon-arrow_wide"></i></a>
 					</div>
 
-					<a href="./calculator.html" class="button-link big">
-						Калькулятор стоимости сайта
-					</a>
+					<div class="slider-wrapper portfolio-section-slider">
+						<!-- slider -->
+						<div class="site-slider" id="site-slider" data-slider="site-slider">
+							<div class="card card--portfolio active" style="--portfolio-color: #ad352a">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://kmuservice.ru/" class="absolute-link">
+									<div class="card-header">
+										<img src="https://kmuservice.ru//assets/favicon.ico" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>КМУ+Сервис</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites464/1664f722a6-1_500x.png"
+											class="portfolio-site" alt="КМУ+Сервис" fetchpriority="high">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>26.08.2025</span>
+									<a href="https://kmuservice.ru/" target="_blank" title="Перейти на сайт КМУ+Сервис">
+										kmuservice.ru </a>
+									<p class="keysUrl">
+										Cм. кейс:
+										<a href="/kejs-no2-korporativnyj-tendernyj-portal-molvest" target="_blank"
+											title="Подробнее о кейсе МОЛВЕСТ - грузоперевозки">
+											МОЛВЕСТ - грузоперевозки </a>
+									</p>
+								</div>
+							</div>
+
+							<div class="card card--portfolio active" style="--portfolio-color: #4fac80">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://pronedvizh.com" class="absolute-link">
+									<div class="card-header">
+										<img src="https://pronedvizh.com/favicon.ico" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>ПроНедвиж</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites467/b768ad3fde-1_500x.jpg"
+											class="portfolio-site" alt="ПроНедвиж">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>03.04.2026</span>
+									<a href="https://pronedvizh.com" target="_blank" title="Перейти на сайт ПроНедвиж">
+										pronedvizh.com </a>
+								</div>
+							</div>
+
+							<div class="card card--portfolio active" style="--portfolio-color: #ff7913">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://mig-vrn.ru/" class="absolute-link">
+									<div class="card-header">
+										<img src="https://mig-vrn.ru//favicon.ico" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>МИГ</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites468/2fe24533c2-1_500x.png"
+											class="portfolio-site" alt="МИГ">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>02.03.2026</span>
+									<a href="https://mig-vrn.ru/" target="_blank" title="Перейти на сайт МИГ">
+										mig-vrn.ru </a>
+								</div>
+							</div>
+
+							<div class="card card--portfolio active" style="--portfolio-color: #2f5597">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://vkmz36.ru/" class="absolute-link">
+									<div class="card-header">
+										<img src="https://vkmz36.ru//favicon.svg" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>ВКЭМЗ</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites469/545c724fd6-1_500x.png"
+											class="portfolio-site" alt="ВКЭМЗ">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>25.02.2026</span>
+									<a href="https://vkmz36.ru/" target="_blank" title="Перейти на сайт ВКЭМЗ">
+										vkmz36.ru </a>
+								</div>
+							</div>
+
+							<div class="card card--portfolio active" style="--portfolio-color: #000000">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://parquetum.ru/" class="absolute-link">
+									<div class="card-header">
+										<img src="https://parquetum.ru//img/favicon/favicon.ico" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>Parquetum</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites465/9cf7697fa3-2_500x.png"
+											class="portfolio-site" alt="Parquetum">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>31.10.2025</span>
+									<a href="https://parquetum.ru/" target="_blank" title="Перейти на сайт Parquetum">
+										parquetum.ru </a>
+								</div>
+							</div>
+
+							<div class="card card--portfolio active" style="--portfolio-color: #448ae8">
+								<a href=" javascript://" data-popup="site-preview"
+									data-site-preview="https://max-plastik.ru/" class="absolute-link">
+									<div class="card-header">
+										<img src="https://max-plastik.ru//assets/favicon.ico" class="portfolio-logo">
+										<div class="card-header-text">
+											<b>МаксПластик</b>
+										</div>
+									</div>
+									<picture class="portfolio-site-picture">
+										<img src="../../files/image/cache/Sites/Sites466/27c29639d3-2_500x.png"
+											class="portfolio-site" alt="МаксПластик">
+									</picture>
+								</a>
+								<div class="card-body">
+									<span>27.10.2025</span>
+									<a href="https://max-plastik.ru/" target="_blank"
+										title="Перейти на сайт МаксПластик">
+										max-plastik.ru </a>
+								</div>
+							</div>
+							<div class="card bg-lights bg-intrid p-0 active portfolio-all-sites">
+								<a href="./portfolio/site.html"
+									class="portfolio-count-number position-absolute align-center justify-center w-100 h-100 text-decoration-none color-white">
+									<b class="title_h1 color-blue">280</b>
+									<span>Смотреть все разработанные сайты</span>
+								</a>
+							</div>
+						</div>
+
+						<div id="site-slider-pagination" class="pagination">
+							<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
+								<i class="icon-shevrone left"></i>
+							</button>
+							<div class="pagination--buttons-dots"></div>
+							<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
+								<i class="icon-shevrone"></i>
+							</button>
+						</div>
+
+					</div>
 				</div>
+			</div>
+		</section>
 
-				<div class="slider-wrapper">
-					<!-- slider -->
-					<div class="site-slider" id="site-slider" data-slider="site-slider">
-						<div class="card card--recent card--mockup active">
-							<a href="javascript://" data-popup="site-preview"
-								data-site-preview="https://tipo.intrid.ru/">
-								<img src="./src/images/mockup/tipo.webp" alt="recent-work-demo" />
-								<div class="card-body">
-									<b>Типография 36</b>
-									<p>
-										02.07.1991
-									</p>
-								</div>
-							</a>
-							<a href="javascript://" data-popup="site-preview"
-								data-site-preview="https://tipo.intrid.ru/"
-								class="absolute-link">https://tipo.intrid.ru</a>
-						</div>
-
-						<div class="card card--recent card--mockup active">
-							<a href="javascript://" data-popup="site-preview" data-site-preview="https://vinlam.ru/">
-								<img src="./src/images/mockup/vinlam.webp" alt="recent-work-demo" />
-								<div class="card-body">
-									<b>VinLam</b>
-									<p>
-										02.07.1991
-									</p>
-								</div>
-							</a>
-							<a href="javascript://" data-popup="site-preview" data-site-preview="https://vinlam.ru/"
-								class="absolute-link">https://vinlam.ru</a>
-						</div>
-
-						<div class="card card--recent card--mockup active">
-							<a href="javascript://" data-popup="site-preview" data-site-preview="https://trastvrn.ru/">
-								<img src="./src/images/mockup/trast.webp" alt="recent-work-demo" />
-								<div class="card-body">
-									<b>ТРАСТ</b>
-									<p>
-										02.07.1991
-									</p>
-								</div>
-							</a>
-							<a href="javascript://" data-popup="site-preview" data-site-preview="https://trastvrn.ru/"
-								class="absolute-link">https://trastvrn.ru</a>
-						</div>
-
-						<div class="card card--recent card--mockup active">
-							<a href="javascript://" data-popup="site-preview"
-								data-site-preview="https://test.intrid.ru/yd/">
-								<img src="./src/images/mockup/yamnoe.webp" alt="recent-work-demo" />
-								<div class="card-body">
-									<b>YamnoeDynamics</b>
-									<p>
-										02.07.1991
-									</p>
-								</div>
-							</a>
-							<a href="javascript://" data-popup="site-preview"
-								data-site-preview="https://test.intrid.ru/yd/"
-								class="absolute-link">https://yamnoe_dynamics</a>
-						</div>
-					</div>
-
-					<div id="site-slider-pagination" class="pagination">
-						<button class="pagination--prev-btn">
-							<i class="icon-shevrone left"></i>
-						</button>
-						<div class="pagination--buttons-dots">
-							<button class="pagination--btn-dot highlight"></button>
-							<button class="pagination--btn-dot"></button>
-							<button class="pagination--btn-dot"></button>
-						</div>
-						<button class="pagination--next-btn">
-							<i class="icon-shevrone"></i>
-						</button>
+		<!-- our_partners -->
+		<section class="portfolio-partners">
+			<div class="container d-flex flex-lg-column align-center align-lg-stretch gap-32">
+				<h2 class="underlined w-fit m-0 align-self-lg-center">Нам доверяют</h2>
+				<div class="portfolio-partners-marquee">
+					<div class="portfolio-partners-track d-flex">
+						<ul class="portfolio-partners-list d-flex align-center p-0 m-0">
+							<li><a href="https://transport.chernogolovka.com/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://transport.chernogolovka.com/"
+									aria-label="Черноголовка"><img src="./src/images/logos/chernogolovka.svg"
+										alt="Черноголовка" loading="lazy"></a></li>
+							<li><a href="https://transport.lubyatovo.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://transport.lubyatovo.ru"
+									aria-label="Любятово"><img src="./src/images/logos/lubyatovo.webp" alt="Любятово"
+										loading="lazy"></a></li>
+							<li><a href="https://tender.molvest.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://tender.molvest.ru"
+									aria-label="Молвест"><img src="./src/images/logos/molvest.webp" alt="Молвест"
+										loading="lazy"></a></li>
+							<li><a href="https://vinlam.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://vinlam.ru/"
+									aria-label="VINLAM"><img src="./src/icons/vinlam.svg" alt="VINLAM"
+										loading="lazy"></a></li>
+							<li><a href="./case/case-spartak.html" target="_blank" rel="noopener noreferrer"
+									aria-label="Спартак"><img src="./src/icons/spartak.svg" alt="Спартак"
+										loading="lazy"></a></li>
+							<li><a href="https://ng-prom.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://ng-prom.ru/"
+									aria-label="НГ-ПРОМ"><img src="./src/icons/ng-prom.svg" alt="НГ-ПРОМ"
+										loading="lazy"></a></li>
+							<li><a href="https://inko-service.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://inko-service.ru/"
+									aria-label="Инко-Мед"><img src="./src/icons/svg-incomed.svg" alt="Инко-Мед"
+										loading="lazy"></a></li>
+							<li><a href="https://zakupkisv.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://zakupkisv.ru"
+									aria-label="Крепёж СВ"><img src="./src/icons/krepej.svg" alt="Крепёж СВ"
+										loading="lazy"></a></li>
+						</ul>
+						<ul class="portfolio-partners-list d-flex align-center p-0 m-0" aria-hidden="true">
+							<li><a href="https://transport.chernogolovka.com/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://transport.chernogolovka.com/"
+									aria-label="Черноголовка" tabindex="-1"><img
+										src="./src/images/logos/chernogolovka.svg" alt="" loading="lazy"></a></li>
+							<li><a href="https://transport.lubyatovo.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://transport.lubyatovo.ru"
+									aria-label="Любятово" tabindex="-1"><img src="./src/images/logos/lubyatovo.webp"
+										alt="" loading="lazy"></a></li>
+							<li><a href="https://tender.molvest.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://tender.molvest.ru"
+									aria-label="Молвест" tabindex="-1"><img src="./src/images/logos/molvest.webp" alt=""
+										loading="lazy"></a></li>
+							<li><a href="https://vinlam.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://vinlam.ru/" aria-label="VINLAM"
+									tabindex="-1"><img src="./src/icons/vinlam.svg" alt="" loading="lazy"></a></li>
+							<li><a href="./case/case-spartak.html" target="_blank" rel="noopener noreferrer"
+									aria-label="Спартак" tabindex="-1"><img src="./src/icons/spartak.svg" alt=""
+										loading="lazy"></a></li>
+							<li><a href="https://ng-prom.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://ng-prom.ru/"
+									aria-label="НГ-ПРОМ" tabindex="-1"><img src="./src/icons/ng-prom.svg" alt=""
+										loading="lazy"></a></li>
+							<li><a href="https://inko-service.ru/" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://inko-service.ru/"
+									aria-label="Инко-Мед" tabindex="-1"><img src="./src/icons/svg-incomed.svg" alt=""
+										loading="lazy"></a></li>
+							<li><a href="https://zakupkisv.ru" target="_blank" rel="noopener noreferrer"
+									data-popup="site-preview" data-site-preview="https://zakupkisv.ru"
+									aria-label="Крепёж СВ" tabindex="-1"><img src="./src/icons/krepej.svg" alt=""
+										loading="lazy"></a></li>
+						</ul>
 					</div>
 				</div>
-
-				<a href="./portfolio/site.html" class="button-link big no-border">
-					Смотреть разработанные сайты
-					<i class="icon-arrow_wide"></i>
-				</a>
 			</div>
 		</section>
 
 		<!-- our_brands -->
 		<section class="portfolio-keys">
 			<div class="container">
-				<div class="d-flex flex-row flex-lg-column flex-wrap align-end align-lg-center justify-between gap-20 mb-32">
-					<div class="portfolio-count">
-						<div>
-							<img src="./src/images/olive-left.webp" alt="olive-left" class="olive-left">
-							<span class="large-number" data-counter-value="83">83</span>
-							<img src="./src/images/olive-left.webp" alt="olive-right" class="olive-right">
+				<div class="d-flex flex-column gap-32">
+					<div class="d-flex flex-row flex-nowrap align-center justify-between gap-20">
+						<div class="portfolio-heading d-flex align-center flex-nowrap gap-20">
+							<h2 class="underlined w-fit m-0"><span class="d-md-none">Разработано брендов</span><span
+									class="portfolio-heading-short">Бренды</span></h2>
+							<div class="portfolio-count portfolio-heading-count">
+								<div>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-left">
+									<span class="large-number" data-counter-value="83">83</span>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-right">
+								</div>
+							</div>
 						</div>
-						<span class="title_h4">бренда разработано</span>
+
+						<a href="./portfolio/design.html" class="button-highlight d-lg-none">Смотреть все <i
+								class="icon-arrow_wide"></i></a>
 					</div>
 
-					<a href="./brif-logo.html" class="button-link big">
-						Бренд (бриф или логотип)
+					<div class="slider-wrapper">
+						<!-- slider -->
+						<div class="site-slider" id="brand-slider" data-slider="brand-slider">
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #4126b8;">
+								<a href="javascript://" class="absolute-link" data-gallery="Yamnoe Dynamics"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>Yamnoe Dynamics</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo460/12f0845bcc-1_500x.jpg"
+										class="portfolio-site" alt="Yamnoe Dynamics">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #108c94;">
+								<a href="javascript://" class="absolute-link" data-gallery="БелтранзитГрупп"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>БелтранзитГрупп</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo457/91fc7250ee-1_500x.png"
+										class="portfolio-site" alt="БелтранзитГрупп">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #cea922;">
+								<a href="javascript://" class="absolute-link" data-gallery="СтройИнтерьер"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>СтройИнтерьер</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo448/75b07c8858-1_500x.jpg"
+										class="portfolio-site" alt="СтройИнтерьер">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #ae1e33;">
+								<a href="javascript://" class="absolute-link" data-gallery="АтомИнфо"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>АтомИнфо</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo443/4213684daf-1_500x.png"
+										class="portfolio-site" alt="АтомИнфо">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #f2df3b;">
+								<a href="javascript://" class="absolute-link" data-gallery="Чудеса Света"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>Чудеса Света</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo444/26fbf3b0c4-1_500x.jpg"
+										class="portfolio-site" alt="Чудеса Света">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #f86402;">
+								<a href="javascript://" class="absolute-link" data-gallery="ВоронежТехМонтаж"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>ВоронежТехМонтаж</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo424/e8286c7ca5-1_500x.jpg"
+										class="portfolio-site" alt="ВоронежТехМонтаж">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #d78c09;">
+								<a href="javascript://" class="absolute-link" data-gallery="ПРОдвижение"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>ПРОдвижение</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo416/831fd49972-1_500x.jpg"
+										class="portfolio-site" alt="ПРОдвижение">
+								</a>
+							</div>
+							<div class="card card--portfolio isBrand active" style="--portfolio-color: #dc1e96;">
+								<a href="javascript://" class="absolute-link" data-gallery="Пойми куда"
+									data-popup="gallery-popup">
+									<div class="card-header">
+										<div class="card-header-text">
+											<b>Пойми куда</b>
+										</div>
+									</div>
+									<img src="../../files/image/cache/Logos/Logo413/ac282ac5a7-1_500x.png"
+										class="portfolio-site" alt="Пойми куда">
+								</a>
+							</div>
+						</div>
+
+						<div id="brand-slider-pagination" class="pagination">
+							<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
+								<i class="icon-shevrone left"></i>
+							</button>
+							<div class="pagination--buttons-dots">
+								<button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
+							</div>
+							<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
+								<i class="icon-shevrone"></i>
+							</button>
+						</div>
+					</div>
+
+					<a href="./portfolio/design.html" class="button-highlight ml-auto mr-lg-auto d-none d-lg-flex">
+						Смотреть все
+						<i class="icon-arrow_wide"></i>
 					</a>
 				</div>
-
-				<div class="slider-wrapper">
-					<!-- slider -->
-					<div class="site-slider" id="brand-slider" data-slider="brand-slider">
-						<div class="card card--recent card--logo active">
-							<a href="javascript://" data-gallery="yamnoe_9" data-popup="gallery-popup">
-								<img src="./src/images/logos-previews/yamnoe-logo-preview.webp" alt="recent-work-demo">
-								<div class="card-body">
-									<b>Yamnoe Dynamics</b>
-								</div>
-							</a>
-						</div>
-
-						<div class="card card--recent card--logo active">
-							<a href="javascript://" data-gallery="beltransit_4" data-popup="gallery-popup">
-								<img src="./src/images/logos-previews/beltransit-logo-preview.webp"
-									alt="recent-work-demo">
-								<div class="card-body">
-									<b>БелтранзитГрупп</b>
-								</div>
-							</a>
-						</div>
-
-						<div class="card card--recent card--logo active">
-							<a href="javascript://" data-gallery="atominfo_6" data-popup="gallery-popup">
-								<img src="./src/images/logos-previews/atominfo-logo-preview.webp"
-									alt="recent-work-demo">
-								<div class="card-body">
-									<b>АтомИнфо</b>
-								</div>
-							</a>
-						</div>
-
-						<div class="card card--recent card--logo active">
-							<a href="javascript://" data-gallery="prodvijenie_3" data-popup="gallery-popup">
-								<img src="./src/images/logos-previews/prodvijenie-logo-preview.webp"
-									alt="recent-work-demo">
-								<div class="card-body">
-									<b>ПРОдвижение</b>
-								</div>
-							</a>
-						</div>
-					</div>
-
-					<div id="brand-slider-pagination" class="pagination">
-						<button class="pagination--prev-btn">
-							<i class="icon-shevrone left"></i>
-						</button>
-						<div class="pagination--buttons-dots">
-							<button class="pagination--btn-dot highlight"></button>
-							<button class="pagination--btn-dot"></button>
-							<button class="pagination--btn-dot"></button>
-						</div>
-						<button class="pagination--next-btn">
-							<i class="icon-shevrone"></i>
-						</button>
-					</div>
-				</div>
-
-				<a href="./portfolio/design.html" class="button-link big no-border">
-					Смотреть все фирменные стили
-					<i class="icon-arrow_wide"></i>
-				</a>
 			</div>
 		</section>
 
 		<!-- our_promotions -->
 		<section class="portfolio-keys">
 			<div class="container">
-				<div class="d-flex flex-row flex-lg-column flex-wrap align-end align-lg-center justify-between gap-20 mb-32">
-					<div class="portfolio-count">
-						<div>
-							<img src="./src/images/olive-left.webp" alt="olive-left" class="olive-left">
-							<span class="large-number" data-counter-value="32">32</span>
-							<img src="./src/images/olive-left.webp" alt="olive-right" class="olive-right">
+				<div class="d-flex flex-column gap-32">
+					<div class="d-flex flex-row flex-nowrap align-center justify-between gap-20">
+						<div class="portfolio-heading d-flex align-center flex-nowrap gap-20">
+							<h2 class="underlined w-fit m-0"><span class="d-md-none">Раскручено сайтов</span><span
+									class="portfolio-heading-short">Раскрутка</span></h2>
+							<div class="portfolio-count portfolio-heading-count">
+								<div>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-left">
+									<span class="large-number" data-counter-value="32">32</span>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-right">
+								</div>
+							</div>
 						</div>
-						<span class="title_h4">сайтов раскручено</span>
+
+						<a href="./portfolio/seo.html" class="button-highlight d-lg-none">Смотреть все <i
+								class="icon-arrow_wide"></i></a>
 					</div>
 
-					<a href="./promotion.html" class="button-link big">
-						Заявка на раскрутку
-					</a>
-				</div>
-
-				<div class="slider-wrapper">
-					<!-- slider -->
-					<div class="sites-portfolio-slider" data-slider="portfolio-slider" id="promotion-slider">
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<span class="title_h4">
-										НГ-ПРОМ
-									</span>
-									<a href="https://ng-prom.ru/" target="_blank" class="hover-underline"
-										title="НГ-ПРОМ">https://ng-prom.ru</a>
+					<div class="slider-wrapper">
+						<!-- slider -->
+						<div class="sites-portfolio-slider" data-slider="portfolio-slider" data-fill="4,3,2,1"
+							id="promotion-slider">
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<span class="title_h4">
+											НГ-ПРОМ
+										</span>
+										<a href="https://ng-prom.ru/" target="_blank" class="hover-underline"
+											title="НГ-ПРОМ">https://ng-prom.ru</a>
+									</div>
+									<img src="./src/icons/ng-prom.svg" alt="НГ-ПРОМ">
 								</div>
-								<img src="./src/icons/ng-prom.svg" alt="НГ-ПРОМ">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Россия
-									</b>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Северо-западный регион
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="42">42</b>
+											<b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Кол-во запросов">
+										<p>
+											Кол-во запросов
+										</p>
+										<b>
+											<b data-counter-value="1101">1101</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Посетителей из поиска">
+										<p>
+											Посетителей из поиска
+										</p>
+										<b>
+											<b data-counter-value="5702">5702</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/reputation-services.svg" alt="Заявок с сайта в месяц">
+										<p>
+											Заявок с сайта в месяц
+										</p>
+										<b>
+											<b data-counter-value="1833">1833</b><b>/мес</b>
+										</b>
+									</div>
 								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="42">42</b>
-										<b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Кол-во запросов">
-									<p>
-										Кол-во запросов
-									</p>
-									<b>
-										<b data-counter-value="1101">1101</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Посетителей из поиска">
-									<p>
-										Посетителей из поиска
-									</p>
-									<b>
-										<b data-counter-value="5702">5702</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/reputation-services.svg" alt="Заявок с сайта в месяц">
-									<p>
-										Заявок с сайта в месяц
-									</p>
-									<b>
-										<b data-counter-value="1833">1833</b><b>/мес</b>
-									</b>
-								</div>
-							</div>
-							<div class="card-footer">
-								<a href="./portfolio/seo.html" class="button-link">
-									Подробнее
-									<i class="icon-arrow_wide"></i>
-								</a>
-							</div>
-						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<span class="title_h4">
-										MEDVED
-									</span>
-									<a href="https://technok.ru/" target="_blank" class="hover-underline"
-										title="MEDVED">https://technok.ru</a>
-								</div>
-
-								<img src="./src/icons/medved-logo.svg" alt="MEDVED">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Россия
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="47">47</b>
-										<b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="">
-									<p>
-										Кол-во запросов
-									</p>
-									<b>
-										<b data-counter-value="112">112</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="">
-									<p>
-										Посетителей из поиска
-									</p>
-									<b>
-										<b data-counter-value="714">714</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/reputation-services.svg" alt="">
-									<p>
-										Заявок с сайта в месяц
-									</p>
-									<b>
-										<b data-counter-value="62">62</b><b>/мес</b>
-									</b>
-								</div>
-							</div>
-							<div class="card-footer">
-								<a href="./portfolio/seo.html" class="button-link">
-									Подробнее
-									<i class="icon-arrow_wide"></i>
-								</a>
-							</div>
-						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<span class="title_h4">
-										Окинава
-									</span>
-									<a href="https://xn--36-6kcaj8anzg.xn--p1ai/" target="_blank" title="Окинава"
-										class="hover-underline">
-										https://окинава36.рф
+								<div class="card-footer">
+									<a href="./portfolio/seo.html#seo-card-1" class="button-link">
+										Подробнее
+										<i class="icon-arrow_wide"></i>
+									</a>
+									<a href="./portfolio/seo.html#seo-card-1"
+										class="button-link button-link--icon card-footer__chevron"
+										aria-label="Открыть таблицу кейса">
+										<i class="icon-shevrone"></i>
 									</a>
 								</div>
-								<img src="./src/images/logo-okinava.webp" alt="Окинава">
 							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Воронеж
-									</b>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<span class="title_h4">
+											MEDVED
+										</span>
+										<a href="https://technok.ru/" target="_blank" class="hover-underline"
+											title="MEDVED">https://technok.ru</a>
+									</div>
+
+									<img src="./src/icons/medved-logo.svg" alt="MEDVED">
 								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="48">48</b>
-										<b> мес</b>
-									</b>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Россия
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="47">47</b>
+											<b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="">
+										<p>
+											Кол-во запросов
+										</p>
+										<b>
+											<b data-counter-value="112">112</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="">
+										<p>
+											Посетителей из поиска
+										</p>
+										<b>
+											<b data-counter-value="714">714</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/reputation-services.svg" alt="">
+										<p>
+											Заявок с сайта в месяц
+										</p>
+										<b>
+											<b data-counter-value="62">62</b><b>/мес</b>
+										</b>
+									</div>
 								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="">
-									<p>
-										Кол-во запросов
-									</p>
-									<b>
-										<b data-counter-value="297">297</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="">
-									<p>
-										Посетителей из поиска
-									</p>
-									<b>
-										<b data-counter-value="4189">4189</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/reputation-services.svg" alt="">
-									<p>
-										Заявок с сайта в месяц
-									</p>
-									<b>
-										<b data-counter-value="2461">2461</b><b>/мес</b>
-									</b>
+								<div class="card-footer">
+									<a href="./portfolio/seo.html#seo-card-2" class="button-link">
+										Подробнее
+										<i class="icon-arrow_wide"></i>
+									</a>
+									<a href="./portfolio/seo.html#seo-card-2"
+										class="button-link button-link--icon card-footer__chevron"
+										aria-label="Открыть таблицу кейса">
+										<i class="icon-shevrone"></i>
+									</a>
 								</div>
 							</div>
-							<div class="card-footer">
-								<a href="./portfolio/seo.html" class="button-link">
-									Подробнее
-									<i class="icon-arrow_wide"></i>
-								</a>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<span class="title_h4">
+											Окинава
+										</span>
+										<a href="https://xn--36-6kcaj8anzg.xn--p1ai/" target="_blank" title="Окинава"
+											class="hover-underline">
+											https://окинава36.рф
+										</a>
+									</div>
+									<img src="./src/images/logo-okinava.webp" alt="Окинава">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Воронеж
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="48">48</b>
+											<b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="">
+										<p>
+											Кол-во запросов
+										</p>
+										<b>
+											<b data-counter-value="297">297</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="">
+										<p>
+											Посетителей из поиска
+										</p>
+										<b>
+											<b data-counter-value="4189">4189</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/reputation-services.svg" alt="">
+										<p>
+											Заявок с сайта в месяц
+										</p>
+										<b>
+											<b data-counter-value="2461">2461</b><b>/мес</b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/seo.html#seo-card-3" class="button-link">
+										Подробнее
+										<i class="icon-arrow_wide"></i>
+									</a>
+									<a href="./portfolio/seo.html#seo-card-3"
+										class="button-link button-link--icon card-footer__chevron"
+										aria-label="Открыть таблицу кейса">
+										<i class="icon-shevrone"></i>
+									</a>
+								</div>
+							</div>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<span class="title_h4">
+											ТЦ “Гранд”
+										</span>
+										<a href="https://tcgrand.ru/" target="_blank" class="hover-underline"
+											title="ТЦ “Гранд”">https://tcgrand.ru</a>
+									</div>
+									<img src="./src/images/grand-logo.webp" alt="ТЦ “Гранд”">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Воронеж
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="47">47</b>
+											<b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Кол-во запросов">
+										<p>
+											Кол-во запросов
+										</p>
+										<b>
+											<b data-counter-value="104">104</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Посетителей из поиска">
+										<p>
+											Посетителей из поиска
+										</p>
+										<b>
+											<b data-counter-value="503">503</b><b>/мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/reputation-services.svg" alt="Заявок с сайта в месяц">
+										<p>
+											Заявок с сайта в месяц
+										</p>
+										<b>
+											<b data-counter-value="82">82</b><b>/мес</b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/seo.html#seo-card-4" class="button-link">
+										Подробнее
+										<i class="icon-arrow_wide"></i>
+									</a>
+									<a href="./portfolio/seo.html#seo-card-4"
+										class="button-link button-link--icon card-footer__chevron"
+										aria-label="Открыть таблицу кейса">
+										<i class="icon-shevrone"></i>
+									</a>
+								</div>
 							</div>
 						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<span class="title_h4">
-										ТЦ “Гранд”
-									</span>
-									<a href="https://tcgrand.ru/" target="_blank" class="hover-underline"
-										title="ТЦ “Гранд”">https://tcgrand.ru</a>
-								</div>
-								<img src="./src/images/grand-logo.webp" alt="ТЦ “Гранд”">
+
+						<div id="promotion-slider-pagination" class="pagination">
+							<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
+								<i class="icon-shevrone left"></i>
+							</button>
+							<div class="pagination--buttons-dots">
+								<button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
 							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Воронеж
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="47">47</b>
-										<b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Кол-во запросов">
-									<p>
-										Кол-во запросов
-									</p>
-									<b>
-										<b data-counter-value="104">104</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Посетителей из поиска">
-									<p>
-										Посетителей из поиска
-									</p>
-									<b>
-										<b data-counter-value="503">503</b><b>/мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/reputation-services.svg" alt="Заявок с сайта в месяц">
-									<p>
-										Заявок с сайта в месяц
-									</p>
-									<b>
-										<b data-counter-value="82">82</b><b>/мес</b>
-									</b>
-								</div>
-							</div>
-							<div class="card-footer">
-								<a href="./portfolio/seo.html" class="button-link">
-									Подробнее
-									<i class="icon-arrow_wide"></i>
-								</a>
-							</div>
+							<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
+								<i class="icon-shevrone"></i>
+							</button>
 						</div>
 					</div>
 
-					<div id="promotion-slider-pagination" class="pagination">
-						<button class="pagination--prev-btn">
-							<i class="icon-shevrone left"></i>
-						</button>
-						<div class="pagination--buttons-dots">
-							<button class="pagination--btn-dot highlight"></button>
-							<button class="pagination--btn-dot"></button>
-							<button class="pagination--btn-dot"></button>
-						</div>
-						<button class="pagination--next-btn">
-							<i class="icon-shevrone"></i>
-						</button>
-					</div>
+					<a href="./portfolio/seo.html" class="button-highlight ml-auto mr-lg-auto d-none d-lg-flex">
+						Смотреть все
+						<i class="icon-arrow_wide"></i>
+					</a>
 				</div>
-
-				<a href="./portfolio/seo.html" class="button-link big no-border">
-					Смотреть все раскрученные сайты
-					<i class="icon-arrow_wide"></i>
-				</a>
 			</div>
 		</section>
 
 		<!-- out_groups -->
 		<section class="portfolio-keys">
 			<div class="container">
-				<div class="d-flex flex-row flex-lg-column flex-wrap align-end align-lg-center justify-between gap-20 mb-32">
-					<div class="portfolio-count">
-						<div>
-							<img src="./src/images/olive-left.webp" alt="olive-left" class="olive-left">
-							<span class="large-number" data-counter-value="8">8</span>
-							<img src="./src/images/olive-left.webp" alt="olive-right" class="olive-right">
+				<div class="d-flex flex-column gap-32">
+					<div class="d-flex flex-row flex-nowrap align-center justify-between gap-20">
+						<div class="portfolio-heading d-flex align-center flex-nowrap gap-20">
+							<h2 class="underlined w-fit m-0"><span class="d-md-none">Продвинуто групп</span><span
+									class="portfolio-heading-short">Группы</span></h2>
+							<div class="portfolio-count portfolio-heading-count">
+								<div>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-left">
+									<span class="large-number" data-counter-value="8">8</span>
+									<img src="./src/images/olive-left.webp" alt="" class="olive-right">
+								</div>
+							</div>
 						</div>
-						<span class="title_h4">групп продвинуто</span>
+
+						<a href="./portfolio/smm.html" class="button-highlight d-lg-none">Смотреть все <i
+								class="icon-arrow_wide"></i></a>
 					</div>
 
-					<a href="./promotion.html" class="button-link big">
-						Заявка на продвижение
+					<div class="slider-wrapper">
+						<!-- slider -->
+						<div class="sites-portfolio-slider" data-slider="portfolio-slider" id="group-slider"
+							data-fill="4,3,2,1">
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<p class="title_h4">
+											Гиды в Европе
+										</p>
+										<a href="https://vk.com/gidy_v_evrope" target="_blank" class="hover-underline"
+											title="Гиды в Европе">
+											https://vk.com/gidy_v_evrope
+										</a>
+									</div>
+									<img src="./src/images/utravel-logo.webp" alt="Гиды в Европе">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Россия <br> Европа
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="2">2</b><b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
+										<p>
+											Участников до продвижения
+										</p>
+										<b>
+											<b data-counter-value="1600">1600</b><b></b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
+										<p>
+											Участников после продвижения
+										</p>
+										<b>
+											<b data-counter-value="8000">8000</b><b></b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/smm.html#smm-card-gidy-v-evrope" class="button-link">
+										Подробнее <i class="icon-arrow_wide"></i>
+									</a>
+								</div>
+							</div>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<p class="title_h4">
+											Олимп Моды
+										</p>
+										<a href="https://vk.com/olimpmody2" target="_blank" class="hover-underline"
+											title="Олимп Моды">
+											https://vk.com/olimpmody2
+										</a>
+									</div>
+									<img src="./src/images/om-logo.webp" alt="Олимп Моды">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Воронеж
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="3">3</b><b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
+										<p>
+											Участников до продвижения
+										</p>
+										<b>
+											<b data-counter-value="51">51</b><b></b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
+										<p>
+											Участников после продвижения
+										</p>
+										<b>
+											<b data-counter-value="2790">2790</b><b></b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/smm.html#smm-card-olimp-mody" class="button-link">
+										Подробнее <i class="icon-arrow_wide"></i>
+									</a>
+								</div>
+							</div>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<p class="title_h4">
+											Планета знаний
+										</p>
+										<a href="https://vk.com/planetavrn" target="_blank" class="hover-underline"
+											title="Планета знаний">
+											https://vk.com/planetavrn
+										</a>
+									</div>
+									<img src="./src/images/knowlege-planet-logo.webp" alt="Планета знаний">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Воронеж
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="3">3</b><b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
+										<p>
+											Участников до продвижения
+										</p>
+										<b>
+											<b data-counter-value="85">85</b><b></b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
+										<p>
+											Участников после продвижения
+										</p>
+										<b>
+											<b data-counter-value="450">450</b><b></b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/smm.html#smm-card-planetavrn" class="button-link">
+										Подробнее <i class="icon-arrow_wide"></i>
+									</a>
+								</div>
+							</div>
+							<div class="card card--group active">
+								<div class="card-header">
+									<div>
+										<p class="title_h4">
+											Мир климата
+										</p>
+										<a href="https://vk.com/mklimata36" target="_blank" class="hover-underline"
+											title="Мир климата">
+											https://vk.com/mklimata36
+										</a>
+									</div>
+									<img src="./src/images/mir-klimat-logo.webp" alt="Мир климата">
+								</div>
+								<div class="card-body">
+									<div>
+										<i class="icon-adress"></i>
+										<p>
+											Регион продвижения
+										</p>
+										<b>
+											Воронеж
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
+										<p>
+											Срок раскрутки
+										</p>
+										<b>
+											<b data-counter-value="1">1</b><b> мес</b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
+										<p>
+											Участников до продвижения
+										</p>
+										<b>
+											<b data-counter-value="13">13</b><b></b>
+										</b>
+									</div>
+									<div>
+										<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
+										<p>
+											Участников после продвижения
+										</p>
+										<b>
+											<b data-counter-value="720">720</b><b></b>
+										</b>
+									</div>
+								</div>
+								<div class="card-footer">
+									<a href="./portfolio/smm.html#smm-card-mir-klimata" class="button-link">
+										Подробнее <i class="icon-arrow_wide"></i>
+									</a>
+								</div>
+							</div>
+						</div>
+
+						<div id="group-slider-pagination" class="pagination">
+							<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
+								<i class="icon-shevrone left"></i>
+							</button>
+							<div class="pagination--buttons-dots">
+								<button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+								<button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
+							</div>
+							<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
+								<i class="icon-shevrone"></i>
+							</button>
+						</div>
+					</div>
+
+					<a href="./portfolio/smm.html" class="button-highlight ml-auto mr-lg-auto d-none d-lg-flex">
+						Смотреть все
+						<i class="icon-arrow_wide"></i>
 					</a>
 				</div>
-
-				<div class="slider-wrapper">
-					<!-- slider -->
-					<div class="sites-portfolio-slider" data-slider="portfolio-slider" id="group-slider">
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<p class="title_h4">
-										Гиды в Европе
-									</p>
-									<a href="https://vk.com/gidy_v_evrope" target="_blank" class="hover-underline"
-										title="Гиды в Европе">
-										https://vk.com/gidy_v_evrope
-									</a>
-								</div>
-								<img src="./src/images/utravel-logo.webp" alt="Гиды в Европе">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Россия <br> Европа
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="2">2</b><b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
-									<p>
-										Участников до продвижения
-									</p>
-									<b>
-										<b data-counter-value="1600">1600</b><b></b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
-									<p>
-										Участников после продвижения
-									</p>
-									<b>
-										<b data-counter-value="8000">8000</b><b></b>
-									</b>
-								</div>
-							</div>
-						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<p class="title_h4">
-										Олимп Моды
-									</p>
-									<a href="https://vk.com/olimpmody2" target="_blank" class="hover-underline"
-										title="Олимп Моды">
-										https://vk.com/olimpmody2
-									</a>
-								</div>
-								<img src="./src/images/om-logo.webp" alt="Олимп Моды">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Воронеж
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="3">3</b><b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
-									<p>
-										Участников до продвижения
-									</p>
-									<b>
-										<b data-counter-value="51">51</b><b></b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
-									<p>
-										Участников после продвижения
-									</p>
-									<b>
-										<b data-counter-value="2790">2790</b><b></b>
-									</b>
-								</div>
-							</div>
-						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<p class="title_h4">
-										Планета знаний
-									</p>
-									<a href="https://vk.com/planetavrn" target="_blank" class="hover-underline"
-										title="Планета знаний">
-										https://vk.com/planetavrn
-									</a>
-								</div>
-								<img src="./src/images/knowlege-planet-logo.webp" alt="Планета знаний">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Воронеж
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="3">3</b><b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
-									<p>
-										Участников до продвижения
-									</p>
-									<b>
-										<b data-counter-value="85">85</b><b></b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
-									<p>
-										Участников после продвижения
-									</p>
-									<b>
-										<b data-counter-value="450">450</b><b></b>
-									</b>
-								</div>
-							</div>
-						</div>
-						<div class="card card--group active">
-							<div class="card-header">
-								<div>
-									<p class="title_h4">
-										Мир климата
-									</p>
-									<a href="https://vk.com/mklimata36" target="_blank" class="hover-underline"
-										title="Мир климата">
-										https://vk.com/mklimata36
-									</a>
-								</div>
-								<img src="./src/images/mir-klimat-logo.webp" alt="Мир климата">
-							</div>
-							<div class="card-body">
-								<div>
-									<i class="icon-adress"></i>
-									<p>
-										Регион продвижения
-									</p>
-									<b>
-										Воронеж
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-time.svg" alt="Срок раскрутки">
-									<p>
-										Срок раскрутки
-									</p>
-									<b>
-										<b data-counter-value="1">1</b><b> мес</b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/tender-safety.svg" alt="Участников до продвижения">
-									<p>
-										Участников до продвижения
-									</p>
-									<b>
-										<b data-counter-value="13">13</b><b></b>
-									</b>
-								</div>
-								<div>
-									<img src="./src/icons/seo-services.svg" alt="Участников после продвижения">
-									<p>
-										Участников после продвижения
-									</p>
-									<b>
-										<b data-counter-value="720">720</b><b></b>
-									</b>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div id="group-slider-pagination" class="pagination">
-						<button class="pagination--prev-btn">
-							<i class="icon-shevrone left"></i>
-						</button>
-						<div class="pagination--buttons-dots">
-							<button class="pagination--btn-dot highlight"></button>
-							<button class="pagination--btn-dot"></button>
-							<button class="pagination--btn-dot"></button>
-						</div>
-						<button class="pagination--next-btn">
-							<i class="icon-shevrone"></i>
-						</button>
-					</div>
-				</div>
-
-				<a href="./portfolio/smm.html" class="button-link big no-border">
-					Смотреть все группы
-					<i class="icon-arrow_wide"></i>
-				</a>
 			</div>
 		</section>
 
@@ -1069,7 +2123,7 @@
 				<p class="title_h3 text-center mb-20">
 					Политика конфиденциальности и защиты информации.
 				</p>
-				<p class="text-center mb-50">
+				<p class="text-center mb-52">
 					Оставляя данные на сайте, Вы соглашаетесь с Политикой конфиденциальности и защиты
 					информации.
 				</p>
@@ -1204,17 +2258,17 @@
 					data-onload="sliderInitialise">
 				</div>
 				<div id="gallery-pagination" class="pagination">
-					<button class="pagination--prev-btn">
+					<button type="button" class="pagination--prev-btn" aria-label="Предыдущий слайд">
 						<i class="icon-shevrone left"></i>
 					</button>
 					<div class="pagination--buttons-dots">
-						<button class="pagination--btn-dot highlight"></button>
-						<button class="pagination--btn-dot"></button>
-						<button class="pagination--btn-dot"></button>
-						<button class="pagination--btn-dot"></button>
-						<button class="pagination--btn-dot"></button>
+						<button type="button" class="pagination--btn-dot highlight" aria-label="Слайд 1"></button>
+						<button type="button" class="pagination--btn-dot" aria-label="Слайд 2"></button>
+						<button type="button" class="pagination--btn-dot" aria-label="Слайд 3"></button>
+						<button type="button" class="pagination--btn-dot" aria-label="Слайд 4"></button>
+						<button type="button" class="pagination--btn-dot" aria-label="Слайд 5"></button>
 					</div>
-					<button class="pagination--next-btn">
+					<button type="button" class="pagination--next-btn" aria-label="Следующий слайд">
 						<i class="icon-shevrone"></i>
 					</button>
 				</div>
