@@ -38,6 +38,61 @@ const menuCloseButtons = document.querySelectorAll("[data-menu-close]");
 const totalSwitchButtons = document.querySelectorAll("[data-total-switch]");
 const triggerButtons = document?.querySelectorAll("[data-trigger]");
 
+function initSmmCardNavigation() {
+  const cards = document.querySelector("[data-smm-cards]");
+  if (!cards) return;
+
+  let activeCard = null;
+  let highlightTimer = null;
+  let scrollTimer = null;
+  let pendingScrollEnd = null;
+
+  const showCard = () => {
+    clearTimeout(highlightTimer);
+    clearTimeout(scrollTimer);
+    if (pendingScrollEnd) window.removeEventListener("scrollend", pendingScrollEnd);
+    activeCard?.classList.remove("highlighted");
+    activeCard = null;
+
+    const id = window.location.hash.slice(1);
+    if (!/^smm-card-[a-z0-9-]+$/i.test(id)) return;
+    const card = document.getElementById(id);
+    if (!card || !cards.contains(card) || !card.classList.contains("card--group")) return;
+
+    activeCard = card;
+    let highlighted = false;
+    const highlight = () => {
+      if (highlighted || activeCard !== card) return;
+      highlighted = true;
+      clearTimeout(scrollTimer);
+      window.removeEventListener("scrollend", highlight);
+      pendingScrollEnd = null;
+      card.classList.add("highlighted");
+      highlightTimer = setTimeout(() => card.classList.remove("highlighted"), 5000);
+    };
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pendingScrollEnd = highlight;
+    window.addEventListener("scrollend", highlight, { once: true });
+    scrollTimer = setTimeout(highlight, 1500);
+    card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    if (reducedMotion) highlight();
+  };
+
+  window.addEventListener("hashchange", showCard);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) showCard();
+  });
+  if (document.readyState === "complete") showCard();
+  else window.addEventListener("load", showCard, { once: true });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSmmCardNavigation);
+} else {
+  initSmmCardNavigation();
+}
+
 function preloaderInit() {
   const orb = preloader?.querySelector(".flying-orb");
   const target = document.querySelector(".main-section .flying-mockup");
