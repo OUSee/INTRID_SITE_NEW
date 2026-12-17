@@ -569,12 +569,50 @@ function initPopups() {
   const popupTriggers = document?.querySelectorAll("[data-popup]");
 
   popupTriggers.forEach((trigger) => {
+    if (trigger.tagName === "A" && isCertificatePopup(trigger.dataset.popup)) {
+      trigger.setAttribute("href", `#${trigger.dataset.popup}`);
+    }
     trigger.removeEventListener("click", handlePopupTriggerClick);
     trigger.addEventListener("click", handlePopupTriggerClick);
   });
 }
 
 const modalRequests = new Map();
+
+function isCertificatePopup(id) {
+  return id === "accreditation-view" || /^(?:sert-|sertificate-|serificate-)[a-z0-9_-]+$/i.test(id || "");
+}
+
+function clearCertificateHash(id) {
+  if (isCertificatePopup(id) && window.location.hash === `#${id}`) {
+    history.replaceState(history.state, "", window.location.pathname + window.location.search);
+  }
+}
+
+let certificateRequest = 0;
+
+function syncCertificatePopup(trigger = null) {
+  const request = ++certificateRequest;
+  const id = window.location.hash.slice(1);
+
+  document.querySelectorAll(".popup-docs.open").forEach((popup) => {
+    if (popup.id !== id && isCertificatePopup(popup.id)) closePopup(popup.id);
+  });
+
+  if (!isCertificatePopup(id)) return;
+
+  loadModal(id, trigger)
+    .then((popup) => {
+      if (request === certificateRequest && window.location.hash === `#${id}` &&
+          popup.classList.contains("popup-docs") && !popup.classList.contains("open")) {
+        openPopup(id, trigger);
+      }
+    })
+    .catch((error) => console.error("Popup loading error:", error));
+}
+
+window.addEventListener("hashchange", () => syncCertificatePopup());
+document.addEventListener("DOMContentLoaded", () => syncCertificatePopup());
 
 function loadModal(id, trigger = null) {
   const existingPopup = document.getElementById(id);
@@ -642,8 +680,17 @@ function loadModal(id, trigger = null) {
 }
 
 // Обработчик клика на триггере модального окна
-function handlePopupTriggerClick() {
+function handlePopupTriggerClick(event) {
   const popupId = this.dataset.popup;
+  if (isCertificatePopup(popupId)) {
+    if (this.tagName === "A" && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    event.preventDefault();
+    if (window.location.hash !== `#${popupId}`) {
+      history.pushState(history.state, "", `#${popupId}`);
+    }
+    syncCertificatePopup(this);
+    return;
+  }
   openPopup(popupId, this).catch((error) => {
     console.error("Popup loading error:", error);
   });
@@ -733,6 +780,7 @@ const openPopup = (id, trigger = null) => {
 
           const iframe = popup.querySelector("iframe");
           popup.classList.remove("open");
+          clearCertificateHash(id);
 
           if (buttonClose) {
             buttonClose.remove();
@@ -761,6 +809,7 @@ const closePopup = (id) => {
 
   // Закрываем окно
   popup.classList.remove("open");
+  clearCertificateHash(id);
 
   if (buttonClose) {
     buttonClose.remove();
