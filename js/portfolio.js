@@ -113,6 +113,15 @@ $(function () {
 	var portfolioReloadSucceeded = false;
 	$(document).on("pjax:success", "#porfolio-body-content", function () {
 		portfolioReloadSucceeded = true;
+		var headingData = this.querySelector("#portfolio-h1-holder");
+		var heading = document.querySelector(".portfolio-site-catalog h1 .title_h1 > .d-md-none");
+		if (heading && headingData?.dataset.h1) {
+			heading.textContent = headingData.dataset.h1;
+		}
+		var shortHeading = document.querySelector(".portfolio-site-catalog h1 .portfolio-heading-short");
+		if (shortHeading && headingData?.dataset.shortH1) {
+			shortHeading.textContent = headingData.dataset.shortH1;
+		}
 	});
 
 	$(document).on("pjax:end", "#porfolio-body-content", function () {

@@ -3218,8 +3218,27 @@ const portfolioSeoSlider = () => {
   });
 };
 
+function syncPortfolioSliderLinks() {
+  document.querySelectorAll(".sites-portfolio-slider").forEach((slider) => {
+    const href = slider.querySelector("a.portfolio-count-number[href]")?.getAttribute("href");
+    if (!href || href === "#" || /^javascript:/i.test(href)) return;
+
+    for (let sibling = slider.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
+      if (sibling.matches("[data-slider]") || sibling.querySelector("[data-slider]")) break;
+      if (
+        sibling.matches("a.button-link") &&
+        /^смотреть\s+все$/i.test(sibling.textContent.trim())
+      ) {
+        sibling.setAttribute("href", href);
+        break;
+      }
+    }
+  });
+}
+
 // sliders with pagination
 function sliderInitialize(targetSliderId = null) {
+  syncPortfolioSliderLinks();
   const tabSliderWithPagination = (id) => {
     if (id === "logo-slider") {
       // console.log("=> init", id);
