@@ -10443,7 +10443,7 @@ const seoCalculatorPricing = (() => {
     site_type: { landing: 3000, corporate: 0, catalog: 3000, store: 4000, portal: 8000 },
     sections: { "1-5": 0, "6-9": 1000, "10-20": 2000, "21-50": 3000, "51-100": 3000, "101-1000": 6000, "1001+": 6000 },
     pages: { "1": 3000, "2-10": 0, "11-50": 1000, "51-200": 3000, "201-1000": 6000, "1001+": 8000 },
-    keywords: { "up-to-20": 0, "21-50": 1000, "51-100": 2000, "101-300": 4000, "301-600": 7000, "over-600": 12000 },
+    keywords: { "up-to-20": 0, "21-50": 1000, "51-200": 2000, "201-600": 5000, "over-600": 12000 },
     competition: { low: 0, medium: 2000, high: 5000 },
   };
   const services = { reputation: 2000, geo: 6000 };
@@ -10540,14 +10540,12 @@ const seoCalculatorInit = () => {
     const ageNote = $("[data-seo-calculator-age-note]");
     const keywordSlider = $('[data-seo-calculator-slider="keywords"]');
     const keywordLabel = $('[data-seo-calculator-keywords-label]');
-    // The slider has six discrete tariff categories, not an arbitrary phrase count.
-    // The hidden field retains the existing API and pricing values.
+    // Ползунок выбирает тарифный диапазон, а не точное число фраз.
     const keywordBuckets = [
       { value: "up-to-20", label: "До 20" },
       { value: "21-50", label: "21–50" },
-      { value: "51-100", label: "51–100" },
-      { value: "101-300", label: "101–300" },
-      { value: "301-600", label: "301–600" },
+      { value: "51-200", label: "51–200" },
+      { value: "201-600", label: "201–600" },
       { value: "over-600", label: "Более 600" },
     ];
     const keywordsBucketFromCount = (value) => {
@@ -10555,9 +10553,8 @@ const seoCalculatorInit = () => {
       if (!Number.isSafeInteger(count) || count < 0) throw new Error("Сервер вернул некорректное количество ключевых фраз.");
       if (count <= 20) return "up-to-20";
       if (count <= 50) return "21-50";
-      if (count <= 100) return "51-100";
-      if (count <= 300) return "101-300";
-      if (count <= 600) return "301-600";
+      if (count <= 200) return "51-200";
+      if (count <= 600) return "201-600";
       return "over-600";
     };
     const rangeBuckets = {
@@ -10592,7 +10589,7 @@ const seoCalculatorInit = () => {
       seo_history: "unknown",
       region: "one",
       competition: "medium",
-      keywords: "21-50",
+      keywords: "51-200",
       sections: 20,
       pages: 150,
       age_months: null,
@@ -11220,10 +11217,16 @@ const seoCalculatorInit = () => {
       }
 
       const rawKeywords = data.keywords ?? defaults.keywords;
+      const legacyKeywords = { "51-100": "51-200", "301-600": "201-600" };
       const keywordValue = keywordBuckets.some(bucket => bucket.value === rawKeywords)
         ? rawKeywords
-        : keywordsBucketFromCount(rawKeywords);
+        : legacyKeywords[rawKeywords] || (rawKeywords === "101-300"
+          ? defaults.keywords
+          : keywordsBucketFromCount(rawKeywords));
       setKeywords(keywordValue);
+      if (rawKeywords === "101-300") {
+        message(notice, "Проверьте количество ключевых фраз: сервер вернул устаревший диапазон 101–300.");
+      }
 
       setRange("sections", data.sections ?? defaults.sections);
       setRange("pages", data.pages ?? defaults.pages);
@@ -11382,7 +11385,7 @@ const seoCalculatorInit = () => {
       Object.entries(initialSelections).forEach(([key, value]) => setSelect(fields[key], value));
       setRange("sections", 20);
       setRange("pages", 150);
-      setKeywords("21-50");
+      setKeywords("51-200");
       setAge(null);
       url.setCustomValidity("");
       url.required = true;
