@@ -3345,6 +3345,12 @@ function sliderInitialize(targetSliderId = null) {
     let nextBtn = [];
     let navButtons = [];
     let paginationDotsInitialized = false;
+    let tenderSliderMode = null;
+    let suppressCaseClick = false;
+
+    const casesSliderEnabled = () =>
+      id === "cases-tabs-slider" &&
+      window.innerWidth < (slider.closest(".is-tender-page-section") ? 1400 : 900);
 
     const updatePaginationWindow = (dotsContainer) => {
       const dots = Array.from(navButtons);
@@ -3513,6 +3519,23 @@ function sliderInitialize(targetSliderId = null) {
       slides = getSlides();
       if (!slides.length) return;
 
+      if (id === "cases-tabs-slider") {
+        const isTender = !!slider.closest(".is-tender-page-section");
+        const breakpoint = isTender ? 1400 : 900;
+        if (window.innerWidth >= breakpoint) {
+          if (isTender) tenderSliderMode = false;
+          slider.style.transform = "";
+          if (pagination) pagination.style.display = "";
+          return;
+        }
+        if (isTender && tenderSliderMode === false) {
+          const checkedIndex = Array.from(slider.querySelectorAll(".cases-buttons input"))
+            .findIndex((input) => input.checked);
+          if (checkedIndex >= 0) currentIndex = checkedIndex;
+        }
+        if (isTender) tenderSliderMode = true;
+      }
+
       const containerWidth = slider.parentElement.getBoundingClientRect().width;
       gap = parseInt(window.getComputedStyle(slider).gap) || 0;
       const slideWidth = slides[0].offsetWidth;
@@ -3547,6 +3570,11 @@ function sliderInitialize(targetSliderId = null) {
         i++
       ) {
         slides[i].classList.add("active");
+      }
+
+      if (id === "cases-tabs-slider" && slider.closest(".is-tender-page-section")) {
+        const selectedTab = slider.querySelectorAll(".cases-buttons input")[currentIndex];
+        if (selectedTab) selectedTab.checked = true;
       }
 
       slider.style.transform = `translateX(-${moveAmount}px)`;
@@ -3693,7 +3721,14 @@ function sliderInitialize(targetSliderId = null) {
     }
 
     function mouseDownHandler(e) {
-      if (id === `cases-tabs-slider`) return;
+      if (id === "cases-tabs-slider") {
+        if (!casesSliderEnabled() || e.button !== 0 || e.target.closest("button, input, select, textarea")) return;
+        isDragging = false;
+        pos = { x: e.clientX, y: e.clientY };
+        document.addEventListener("mousemove", mouseMoveHandler);
+        document.addEventListener("mouseup", mouseUpHandler);
+        return;
+      }
       const sliderEl = e.currentTarget;
       e.preventDefault();
       pos = { x: e.clientX, y: e.clientY };
@@ -3702,6 +3737,18 @@ function sliderInitialize(targetSliderId = null) {
     }
 
     function mouseMoveHandler(e) {
+      if (id === "cases-tabs-slider") {
+        if (isDragging || !casesSliderEnabled()) return;
+        const dx = e.clientX - pos.x;
+        const dy = e.clientY - pos.y;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)) {
+          e.preventDefault();
+          isDragging = true;
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+        return;
+      }
       let lastSlideChange = 0;
       const minInterval = 300;
       const currentTime = Date.now();
@@ -3731,6 +3778,16 @@ function sliderInitialize(targetSliderId = null) {
     }
 
     function mouseUpHandler() {
+      if (id === "cases-tabs-slider") {
+        if (isDragging) {
+          suppressCaseClick = true;
+          setTimeout(() => { suppressCaseClick = false; }, 0);
+        }
+        isDragging = false;
+        document.removeEventListener("mousemove", mouseMoveHandler);
+        document.removeEventListener("mouseup", mouseUpHandler);
+        return;
+      }
       isDragging = false;
       slides = Array.from(slider.children);
       slides.forEach((slide) => {
@@ -3740,11 +3797,26 @@ function sliderInitialize(targetSliderId = null) {
       document.removeEventListener("mouseup", mouseUpHandler);
     }
 
+    function handleCaseClick(event) {
+      if (suppressCaseClick) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }
+
+    function handleCaseDragStart(event) {
+      if (casesSliderEnabled()) event.preventDefault();
+    }
+
     slider.addEventListener("touchstart", handleTouchStart, false);
     document.addEventListener("touchmove", handleTouchMove, { passive: false });
     document.addEventListener("touchend", handleTouchEnd, false);
     document.addEventListener("touchcancel", handleTouchEnd, false);
     slider.addEventListener("mousedown", mouseDownHandler, false);
+    if (id === "cases-tabs-slider") {
+      slider.addEventListener("click", handleCaseClick, true);
+      slider.addEventListener("dragstart", handleCaseDragStart);
+    }
 
     // Сохраняем единый cleanup, чтобы повторная инициализация не оставляла
     // старые document-level touch/mouse обработчики.
@@ -3754,6 +3826,8 @@ function sliderInitialize(targetSliderId = null) {
       document.removeEventListener("touchend", handleTouchEnd, false);
       document.removeEventListener("touchcancel", handleTouchEnd, false);
       slider.removeEventListener("mousedown", mouseDownHandler, false);
+      slider.removeEventListener("click", handleCaseClick, true);
+      slider.removeEventListener("dragstart", handleCaseDragStart);
       document.removeEventListener("mousemove", mouseMoveHandler);
       document.removeEventListener("mouseup", mouseUpHandler);
 

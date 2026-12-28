@@ -292,6 +292,83 @@
   }
 }
 
+:is(.is-tender-page-section .clients-cases, .clients-cases.is-tender-page-section) {
+  & .card--keys > .card-body {
+    display: flex;
+
+    @media (max-width: 720px) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1399.98px) {
+    & .card--keys,
+    & .card--keys:not(.case-card--no-hover) {
+      border-radius: 0 0 24px 24px;
+    }
+
+    & .card--keys > .card-header .description {
+      margin: 0;
+    }
+
+    & .blocks {
+      width: 100%;
+      margin-top: 32px;
+    }
+
+    & .blocks .cases-tabs {
+      width: 100%;
+      flex-direction: column;
+      background-color: transparent;
+      overflow: unset;
+    }
+
+    & .blocks .cases-tabs .cases-buttons {
+      display: none;
+    }
+
+    & .blocks .cases-tabs .case-tab-button {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border-radius: 24px 24px 0 0;
+      justify-content: center;
+
+      & span.case-number {
+        display: none;
+      }
+    }
+
+    & .blocks .cases-tabs .cases-content {
+      flex: unset;
+      flex-direction: row;
+      gap: 20px;
+      touch-action: pan-y;
+
+      & .tab-content {
+        display: flex;
+        flex: 1 0 auto;
+        width: 100%;
+        background-color: var(--bg-main);
+        border-radius: 24px;
+        transition: opacity 0.25s ease-in-out;
+
+        &:not(.active) {
+          opacity: 0;
+        }
+
+        & .case-tab-button {
+          display: flex;
+        }
+      }
+    }
+
+    & #cases-pagination:not([style*="display: none"]) {
+      display: flex !important;
+    }
+  }
+}
+
 .cases-counts {
   flex-basis: 20%;
   padding: 32px 44px 20px;
